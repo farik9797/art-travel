@@ -77,9 +77,25 @@
       note.innerHTML = `Заявка не отправлена: форма пока не подключена. Позвоните нам: <a href="tel:${D.phoneTel}">${D.phone}</a>.`;
       note.className = 'lead__note is-warn'; return;
     }
-    fetch(form.dataset.endpoint, { method: 'POST', body: new FormData(form) })
-      .then((r) => { note.textContent = r.ok ? 'Заявка отправлена. Администратор свяжется с вами.' : 'Не получилось отправить. Позвоните нам.'; note.className = 'lead__note ' + (r.ok ? 'is-ok' : 'is-error'); })
-      .catch(() => { note.textContent = 'Не получилось отправить. Позвоните нам.'; note.className = 'lead__note is-error'; });
+    const fd = new FormData(form);
+    const label = (k) => { const s = f(k); return s.value ? s.options[s.selectedIndex].text : ''; };
+    fd.set('mode', form.dataset.mode);
+    fd.set('page', location.href);
+    if (booking) { fd.set('hotel', label('hotel')); fd.set('room', label('room')); }
+    else ['hotel', 'room', 'checkin', 'checkout', 'guests', 'comment'].forEach((k) => fd.delete(k));
+    fd.delete('consent');
+    const btn = $('#leadSubmit'); btn.disabled = true;
+    note.textContent = 'Отправляем…'; note.className = 'lead__note';
+    const fail = () => { note.innerHTML = `Не получилось отправить. Позвоните нам: <a href="tel:${D.phoneTel}">${D.phone}</a>.`; note.className = 'lead__note is-error'; };
+    fetch(form.dataset.endpoint, { method: 'POST', body: fd })
+      .then((r) => {
+        if (!r.ok) return fail();
+        note.textContent = booking ? 'Заявка отправлена. Администратор свяжется с вами.' : 'Готово, мы перезвоним.';
+        note.className = 'lead__note is-ok';
+        form.reset();
+      })
+      .catch(fail)
+      .finally(() => { btn.disabled = false; });
   });
 
   /* ---------- Search on the home page: opens the booking form ---------- */

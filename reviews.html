@@ -17,8 +17,8 @@
   <div class="wrap">
     <a class="logo" href="index.html" aria-label="Afsun Hotels Group, на главную"><svg viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 13V9c0-4 6.7-7.5 15-7.5S32 5 32 9v4"/><path d="M8 13V10c0-2.6 4-4.6 9-4.6s9 2 9 4.6v3"/></svg><b>Afsun</b><small>HOTELS GROUP</small></a>
     <ul class="menu" id="menu">
-      <li><a href="hotels.html">Отели <i data-lucide="chevron-down"></i></a><ul class="sub"><li><a href="hotel-registan.html">Afsun Hotel Registan</a></li><li><a href="hotel-siyob.html">Afsun Hotel Siyob</a></li><li><a href="hotel-bukhara.html">Afsun Hotel Bukhara</a></li><li><a href="hotel-afrosiyob.html">Afsun Hotel Afrosiyob</a></li></ul></li>
-      <li><a href="rooms.html">Номера <i data-lucide="chevron-down"></i></a><ul class="sub"><li><a href="room-standard.html">Стандартные номера</a></li><li><a href="room-superior.html">Улучшенные номера</a></li><li><a href="room-family.html">Семейные номера</a></li><li><a href="room-suite.html">Люкс</a></li></ul></li>
+      <li><a href="hotels.html">Отели <i data-lucide="chevron-down"></i></a><ul class="sub"><li><a href="hotel-afsun.html">Afsun Hotel</a></li><li><a href="hotel-silver.html">Silver Guest House</a></li><li><a href="hotel-elani.html">Elani Hotel</a></li><li><a href="hotel-art.html">Art Hotel</a></li></ul></li>
+      <li><a href="rooms.html">Номера <i data-lucide="chevron-down"></i></a><ul class="sub"><li><a href="room-twin.html">Номера Twin</a></li><li><a href="room-double.html">Номера Double</a></li><li><a href="room-triple.html">Номера Triple</a></li><li><a href="room-family.html">Семейные номера</a></li></ul></li>
       <li><a href="samarkand.html">О Самарканде</a></li>
       <li><a href="services.html">Услуги</a></li>
       <li><a href="reviews.html" aria-current="page">Отзывы</a></li>
@@ -77,6 +77,7 @@
 </footer>
 <dialog class="modal" id="lead" aria-labelledby="leadTitle">
   <form class="lf" id="leadForm" data-mode="booking" data-endpoint="" novalidate>
+    <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
     <button class="lead__close" type="button" id="leadClose" aria-label="Закрыть"><i data-lucide="x"></i></button>
     <h2 id="leadTitle">Заявка на бронирование</h2>
     <p class="lead__sub" id="leadSub"></p>
@@ -100,7 +101,7 @@
     <p class="lead__meta only-booking"><i data-lucide="shield-check"></i>Бесплатная отмена до 18:00 дня заезда</p>
   </form>
 </dialog>
-<script>window.AFSUN = {"hotels": [{"id": "registan", "name": "Afsun Hotel Registan", "short": "Registan", "img": "img/hotel-1.jpg", "ll": [39.6548, 66.9757], "url": "hotel-registan.html"}, {"id": "siyob", "name": "Afsun Hotel Siyob", "short": "Siyob", "img": "img/hotel-2.jpg", "ll": [39.6628, 66.9832], "url": "hotel-siyob.html"}, {"id": "bukhara", "name": "Afsun Hotel Bukhara", "short": "Bukhara", "img": "img/hotel-3.jpg", "ll": [39.6505, 66.964], "url": "hotel-bukhara.html"}, {"id": "afrosiyob", "name": "Afsun Hotel Afrosiyob", "short": "Afrosiyob", "img": "img/hotel-4.jpg", "ll": [39.6672, 66.99], "url": "hotel-afrosiyob.html"}], "rooms": [{"id": "standard", "name": "Стандартный номер"}, {"id": "superior", "name": "Улучшенный номер"}, {"id": "family", "name": "Семейный номер"}, {"id": "suite", "name": "Люкс"}], "phone": "+998 71 123 45 67", "phoneTel": "+998711234567"};</script>
+<script>window.AFSUN = {"hotels": [{"id": "afsun", "name": "Afsun Hotel", "short": "Afsun Hotel", "img": "img/afsun-1.jpg", "ll": [39.6548, 66.9757], "gal": [["img/afsun-2.jpg", "Фасад"], ["img/afsun-3.jpg", "Ресепшен"], ["img/afsun-4.jpg", "Лестница"], ["img/afsun-5.jpg", "Номер Family"], ["img/afsun-6.jpg", "Ресторан"]], "url": "hotel-afsun.html"}, {"id": "silver", "name": "Silver Guest House", "short": "Silver Guest House", "img": "img/silver-1.jpg", "ll": [39.6628, 66.9832], "gal": [["img/silver-2.jpg", "Вход"], ["img/silver-3.jpg", "Ресепшен"], ["img/silver-4.jpg", "Номер Twin"], ["img/silver-5.jpg", "Номер на 6 гостей"], ["img/silver-6.jpg", "Семейный номер"]], "url": "hotel-silver.html"}, {"id": "elani", "name": "Elani Hotel", "short": "Elani Hotel", "img": "img/elani-1.jpg", "ll": [39.6505, 66.964], "gal": [["img/elani-2.jpg", "Фасад"], ["img/elani-3.jpg", "Ресепшен"], ["img/elani-4.jpg", "Лестница"], ["img/elani-5.jpg", "Номер Triple"], ["img/elani-7.jpg", "Ресторан"]], "url": "hotel-elani.html"}, {"id": "art", "name": "Art Hotel", "short": "Art Hotel", "img": "img/art-1.jpg", "ll": [39.6672, 66.99], "gal": [["img/art-2.jpg", "Ресепшен"], ["img/art-3.jpg", "Холл"], ["img/art-4.jpg", "Номер Family"], ["img/art-5.jpg", "Номер на 4 гостей"], ["img/art-6.jpg", "Ресторан"]], "url": "hotel-art.html"}], "rooms": [{"id": "twin", "name": "Номер Twin"}, {"id": "double", "name": "Номер Double"}, {"id": "triple", "name": "Номер Triple"}, {"id": "family", "name": "Семейный номер"}], "phone": "+998 71 123 45 67", "phoneTel": "+998711234567"};</script>
 
 <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>

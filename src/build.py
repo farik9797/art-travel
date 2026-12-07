@@ -6,33 +6,48 @@
 Факты, которых нет в брифе и макете клиента, помечены классом .fill и словом «уточняется».
 """
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = Path(__file__).resolve().parent
 
 PHONE, PHONE_TEL = "+998 71 123 45 67", "+998711234567"  # из макета клиента, не проверен
+# Адрес Cloudflare Worker из ../telegram-worker (заявки в Telegram). Пусто = форма не отправляет.
+LEAD_ENDPOINT = ""
 FILL = '<span class="fill">уточняется</span>'
 
-# Названия отелей из макета; координаты условные.
+# Отели и категории номеров — по фото и подписям клиента (Telegram, 03.12.2026); координаты условные.
 HOTELS = [
-    {"id": "registan", "name": "Afsun Hotel Registan", "short": "Registan", "img": "img/hotel-1.jpg", "ll": [39.6548, 66.9757]},
-    {"id": "siyob", "name": "Afsun Hotel Siyob", "short": "Siyob", "img": "img/hotel-2.jpg", "ll": [39.6628, 66.9832]},
-    {"id": "bukhara", "name": "Afsun Hotel Bukhara", "short": "Bukhara", "img": "img/hotel-3.jpg", "ll": [39.6505, 66.9640]},
-    {"id": "afrosiyob", "name": "Afsun Hotel Afrosiyob", "short": "Afrosiyob", "img": "img/hotel-4.jpg", "ll": [39.6672, 66.9900]},
+    {"id": "afsun", "name": "Afsun Hotel", "short": "Afsun Hotel", "img": "img/afsun-1.jpg", "ll": [39.6548, 66.9757],
+     "gal": [("img/afsun-2.jpg", "Фасад"), ("img/afsun-3.jpg", "Ресепшен"), ("img/afsun-4.jpg", "Лестница"), ("img/afsun-5.jpg", "Номер Family"), ("img/afsun-6.jpg", "Ресторан")]},
+    {"id": "silver", "name": "Silver Guest House", "short": "Silver Guest House", "img": "img/silver-1.jpg", "ll": [39.6628, 66.9832],
+     "gal": [("img/silver-2.jpg", "Вход"), ("img/silver-3.jpg", "Ресепшен"), ("img/silver-4.jpg", "Номер Twin"), ("img/silver-5.jpg", "Номер на 6 гостей"), ("img/silver-6.jpg", "Семейный номер")]},
+    {"id": "elani", "name": "Elani Hotel", "short": "Elani Hotel", "img": "img/elani-1.jpg", "ll": [39.6505, 66.9640],
+     "gal": [("img/elani-2.jpg", "Фасад"), ("img/elani-3.jpg", "Ресепшен"), ("img/elani-4.jpg", "Лестница"), ("img/elani-5.jpg", "Номер Triple"), ("img/elani-7.jpg", "Ресторан")]},
+    {"id": "art", "name": "Art Hotel", "short": "Art Hotel", "img": "img/art-1.jpg", "ll": [39.6672, 66.9900],
+     "gal": [("img/art-2.jpg", "Ресепшен"), ("img/art-3.jpg", "Холл"), ("img/art-4.jpg", "Номер Family"), ("img/art-5.jpg", "Номер на 4 гостей"), ("img/art-6.jpg", "Ресторан")]},
 ]
 for h in HOTELS:
     h["url"] = f"hotel-{h['id']}.html"
+HOTEL = {h["id"]: h for h in HOTELS}
 
+# where: (отель, вариант из подписи клиента, фото)
 ROOMS = [
-    {"id": "standard", "name": "Стандартный номер", "plural": "Стандартные номера", "img": "img/room-standard.jpg",
-     "lead": "Номер для одного или двух гостей. Подходит, если днём вы в городе, а в отель возвращаетесь отдохнуть."},
-    {"id": "superior", "name": "Улучшенный номер", "plural": "Улучшенные номера", "img": "img/room-superior.jpg",
-     "lead": "Номер повышенной категории для одного или двух гостей. Чем он отличается от стандартного в конкретном отеле, подскажет администратор."},
-    {"id": "family", "name": "Семейный номер", "plural": "Семейные номера", "img": "img/room-family.jpg",
-     "lead": "Номер для семьи с детьми или компании, которой удобнее жить вместе."},
-    {"id": "suite", "name": "Люкс", "plural": "Люкс", "img": "img/room-suite.jpg",
-     "lead": "Самая просторная категория номеров в наших отелях."},
+    {"id": "twin", "name": "Номер Twin", "plural": "Номера Twin", "img": "img/room-twin-afsun.jpg", "guests": "2",
+     "lead": "Двухместный номер с двумя отдельными кроватями. Удобно, если едете вдвоём с другом или коллегой.",
+     "where": [("afsun", "Twin", "img/room-twin-afsun.jpg"), ("silver", "Twin", "img/room-twin-silver.jpg"),
+               ("elani", "Twin", "img/room-twin-elani.jpg"), ("art", "Twin", "img/room-twin-art.jpg")]},
+    {"id": "double", "name": "Номер Double", "plural": "Номера Double", "img": "img/room-double-elani.jpg", "guests": "2",
+     "lead": "Двухместный номер с одной большой кроватью. В Elani Hotel есть Double с балконом, в Art Hotel — Deluxe Double.",
+     "where": [("elani", "Double с балконом", "img/room-double-elani.jpg"), ("art", "Deluxe Double", "img/room-double-art.jpg")]},
+    {"id": "triple", "name": "Номер Triple", "plural": "Номера Triple", "img": "img/room-triple-elani.jpg", "guests": "3",
+     "lead": "Трёхместный номер для небольшой компании или семьи с ребёнком.",
+     "where": [("elani", "Triple", "img/room-triple-elani.jpg"), ("art", "Triple", "img/room-triple-art.jpg")]},
+    {"id": "family", "name": "Семейный номер", "plural": "Семейные номера", "img": "img/room-family-silver.jpg", "guests": "от 4 до 6, зависит от отеля",
+     "lead": "Номера для семьи или компании, которой удобнее жить вместе. В Silver Guest House есть номера на 6 гостей, в Art Hotel — на 4.",
+     "where": [("silver", "Номер на 6 гостей", "img/room-family-silver.jpg"), ("afsun", "Family", "img/room-family-afsun.jpg"),
+               ("art", "Family", "img/room-family-art.jpg"), ("art", "Номер на 4 гостей", "img/room-family-art4.jpg")]},
 ]
 for r in ROOMS:
     r["url"] = f"room-{r['id']}.html"
@@ -118,7 +133,8 @@ def footer():
 
 def popup():
     return f"""<dialog class="modal" id="lead" aria-labelledby="leadTitle">
-  <form class="lf" id="leadForm" data-mode="booking" data-endpoint="" novalidate>
+  <form class="lf" id="leadForm" data-mode="booking" data-endpoint="{LEAD_ENDPOINT}" novalidate>
+    <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
     <button class="lead__close" type="button" id="leadClose" aria-label="Закрыть">{ic('x')}</button>
     <h2 id="leadTitle">Заявка на бронирование</h2>
     <p class="lead__sub" id="leadSub"></p>
@@ -204,11 +220,16 @@ def btn_booking(text="Забронировать", hotel="", room="", cls="btn b
 
 
 def hcard(h):
-    return f'<a class="hcard rv" href="{h["url"]}">{ph(h["img"], h["name"])}<span class="hcard__name">Afsun Hotel<br>{h["short"]}</span></a>'
+    return f'<a class="hcard rv" href="{h["url"]}">{ph(h["img"], h["name"])}<span class="hcard__name">{h["name"]}</span></a>'
 
 
 def rcard(r):
     return f'<a class="rcard rv" href="{r["url"]}">{ph(r["img"], r["name"])}<div class="rcard__row"><span class="rcard__name">{r["plural"]}</span><span class="rcard__go">{ic("arrow-right")}</span></div></a>'
+
+
+def variant(hid, label, img):
+    h = HOTEL[hid]
+    return f'<figure>{ph(img, f"{h['name']}, {label}")}<figcaption><a href="{h['url']}">{h['name']}</a>, {label}</figcaption></figure>'
 
 
 def chips(items):
@@ -241,9 +262,8 @@ def page_home():
     for a, b in repl.items():
         assert a in body, a
         body = body.replace(a, b)
-    for r in ROOMS:
-        body = body.replace(f'<a class="rcard rv" href="#top"><div class="ph"><img src="{r["img"]}"', f'<a class="rcard rv" href="{r["url"]}"><div class="ph"><img src="{r["img"]}"')
-    assert 'href="#top"><div class="ph"><img src="img/room' not in body
+    body = re.sub(r'<div class="cards4">\s*<a class="rcard.*?</a>\s*</div>', lambda m: '<div class="cards4">' + "".join(rcard(r) for r in ROOMS) + "</div>", body, count=1, flags=re.S)
+    assert 'img/room-twin' in body
     layout("index.html", HOME_TITLE, HOME_DESC, body, "", map_=True)
 
 
@@ -261,7 +281,7 @@ def page_hotels():
 </article>""")
     body = phero("Отели Afsun в Самарканде",
                  "Четыре отеля в одном городе. Выберите тот, что ближе к вашим планам, или оставьте заявку, и мы подберём номер сами.",
-                 [("Главная", "index.html"), ("Отели", None)], "img/hotel-2.jpg", btn_booking("Подобрать номер"))
+                 [("Главная", "index.html"), ("Отели", None)], "img/elani-2.jpg", btn_booking("Подобрать номер"))
     body += f"""
 <section class="sec sec--l"><div class="wrap">{''.join(rows)}</div></section>
 <section class="sec sec--l sec--band"><div class="wrap loc">
@@ -269,20 +289,19 @@ def page_hotels():
   <div class="map" data-map="{','.join(h['id'] for h in HOTELS)}" role="region" aria-label="Карта отелей Afsun"></div>
   <ul class="hlist">{''.join(f'<li><button type="button" data-focus="{h["id"]}" aria-pressed="false">{ph(h["img"])}{h["name"]}</button></li>' for h in HOTELS)}</ul>
 </div></section>"""
-    layout("hotels.html", "Отели Afsun Hotels Group в Самарканде", "Четыре отеля Afsun в Самарканде: Registan, Siyob, Bukhara и Afrosiyob. Уютные номера, завтрак, охраняемая парковка и онлайн-бронирование.", body, "hotels", map_=True)
+    layout("hotels.html", "Отели Afsun Hotels Group в Самарканде", "Четыре отеля Afsun Hotels Group в Самарканде: Afsun Hotel, Silver Guest House, Elani Hotel и Art Hotel. Уютные номера, завтрак, охраняемая парковка и онлайн-бронирование.", body, "hotels", map_=True)
 
 
 def page_hotel(h):
     others = [x for x in HOTELS if x["id"] != h["id"]]
-    gal = "".join(f"<figure>{ph(src, alt)}</figure>" for src, alt in [
-        (h["img"], f"{h['name']}, фасад"), ("img/room-standard.jpg", "Стандартный номер"), ("img/room-superior.jpg", "Улучшенный номер"),
-        ("img/breakfast.jpg", "Завтрак"), ("img/room-family.jpg", "Семейный номер")])
+    gal = "".join(f"<figure>{ph(src, h['name'] + ': ' + alt)}</figure>" for src, alt in h["gal"])
+    my_rooms = [r for r in ROOMS if any(w[0] == h["id"] for w in r["where"])]
     body = phero(h["name"], f"Отель Afsun Hotels Group в Самарканде. Адрес: {FILL}.",
                  [("Главная", "index.html"), ("Отели", "hotels.html"), (h["name"], None)], h["img"],
                  btn_booking("Забронировать", h["id"]) + f'<a class="btn" href="#map">На карте {ic("map-pin")}</a>')
     body += f"""
 <section class="sec sec--l"><div class="wrap"><div class="gal">{gal}</div>
-<p class="note">Фото временные, заменим на снимки отеля.</p></div></section>
+</div></section>
 <section class="sec sec--l"><div class="wrap room">
   <div>
     <div class="shead"><h2>Об отеле</h2></div>
@@ -305,8 +324,8 @@ def page_hotel(h):
   </aside>
 </div></section>
 <section class="sec sec--l sec--band"><div class="wrap">
-  <div class="shead"><h2>Номера</h2><p class="lead">Какие категории есть в этом отеле, уточнит администратор.</p></div>
-  <div class="cards4">{''.join(rcard(r) for r in ROOMS)}</div>
+  <div class="shead"><h2>Номера</h2></div>
+  <div class="cards4">{''.join(rcard(r) for r in my_rooms)}</div>
 </div></section>
 <section class="sec sec--l" id="map"><div class="wrap">
   <div class="shead"><h2>Расположение</h2></div>
@@ -330,15 +349,16 @@ def page_rooms():
   <div>
     <h2><a href="{r['url']}">{r['plural']}</a></h2>
     <p>{r['lead']}</p>
+    <p>Есть в отелях: {', '.join(dict.fromkeys(HOTEL[w[0]]['name'] for w in r['where']))}.</p>
     {chips([('wifi', 'Wi-Fi'), ('air-vent', 'Кондиционер'), ('coffee', 'Завтрак')])}
     <div class="actions"><a class="btn" href="{r['url']}">Подробнее {ic('arrow-right')}</a>{btn_booking('Забронировать', room=r['id'])}</div>
   </div>
 </article>""")
     body = phero("Номера в отелях Afsun",
-                 "Четыре категории: от стандартного номера на двоих до люкса с гостиной. Цена зависит от отеля и дат, её назовёт администратор.",
-                 [("Главная", "index.html"), ("Номера", None)], "img/room-superior.jpg", btn_booking("Подобрать номер"))
+                 "Twin, Double, Triple и семейные номера на 4–6 гостей. Цена зависит от отеля и дат, её назовёт администратор.",
+                 [("Главная", "index.html"), ("Номера", None)], "img/room-twin-art.jpg", btn_booking("Подобрать номер"))
     body += f'<section class="sec sec--l"><div class="wrap">{"".join(rows)}</div></section>'
-    layout("rooms.html", "Номера в отелях Afsun в Самарканде", "Стандартные, улучшенные и семейные номера и люкс в отелях Afsun Hotels Group в Самарканде. Бесплатная отмена до 18:00 дня заезда.", body, "rooms")
+    layout("rooms.html", "Номера в отелях Afsun в Самарканде", "Номера Twin, Double, Triple и семейные номера на 4–6 гостей в отелях Afsun Hotels Group в Самарканде. Бесплатная отмена до 18:00 дня заезда.", body, "rooms")
 
 
 def page_room(r):
@@ -348,8 +368,7 @@ def page_room(r):
     body += f"""
 <section class="sec sec--l"><div class="wrap room">
   <div>
-    <div class="room__img">{ph(r['img'], r['name'])}</div>
-    <p class="note">Фото временное, заменим на снимок номера.</p>
+    <div class="variants">{''.join(variant(*w) for w in r['where'])}</div>
     <div class="shead" style="margin-top:28px"><h2>Что в номере</h2></div>
     <div class="grid2">
       {info('bed-double', 'Кровати', FILL)}
@@ -361,7 +380,7 @@ def page_room(r):
   <aside class="side">
     <table class="spec"><tbody>
       <tr><th>Площадь</th><td>{FILL}</td></tr>
-      <tr><th>Гостей</th><td>{FILL}</td></tr>
+      <tr><th>Гостей</th><td>{r['guests']}</td></tr>
       <tr><th>Цена за ночь</th><td>по запросу</td></tr>
       <tr><th>Отмена</th><td>Бесплатно до 18:00 дня заезда</td></tr>
     </tbody></table>
@@ -472,7 +491,7 @@ def page_faq():
 def page_contacts():
     cards = "".join(f'<div class="contact"><h3>{h["name"]}</h3><p>{ic("map-pin")}Самарканд, {FILL}</p><p>{ic("phone")}<a href="tel:{PHONE_TEL}">{PHONE}</a></p><div class="actions"><button class="btn" type="button" data-focus="{h["id"]}">На карте</button>{btn_booking("Забронировать", h["id"])}</div></div>' for h in HOTELS)
     body = phero("Контакты", f"Звоните: <a href=\"tel:{PHONE_TEL}\"><b>{PHONE}</b></a>. Или оставьте номер, и мы перезвоним.",
-                 [("Главная", "index.html"), ("Контакты", None)], "img/hotel-1.jpg",
+                 [("Главная", "index.html"), ("Контакты", None)], "img/afsun-1.jpg",
                  f'<a class="btn btn--fill" href="#" data-popup="callback">Заказать звонок {ic("phone-incoming")}</a>' + btn_booking("Забронировать", cls="btn"))
     body += f"""<section class="sec sec--l"><div class="wrap">
   <div class="grid2">{cards}</div>
