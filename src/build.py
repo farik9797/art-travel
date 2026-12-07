@@ -234,8 +234,8 @@ def chips(items):
     return '<ul class="chips">' + "".join(f"<li>{ic(i)}{t}</li>" for i, t in items) + "</ul>"
 
 
-def info(icon, title, text):
-    return f'<div class="info"><span class="info__ic">{ic(icon)}</span><div><h3>{title}</h3><p>{text}</p></div></div>'
+def info(icon, title, text, tag="h3"):
+    return f'<div class="info"><span class="info__ic">{ic(icon)}</span><div><{tag}>{title}</{tag}><p>{text}</p></div></div>'
 
 
 HOME_TITLE = "Afsun Hotels Group — отели в самом сердце Самарканда"
@@ -426,7 +426,7 @@ def page_services():
     ]
     body = phero("Услуги и сервис", "Всё, что пригодится в поездке, можно попросить у администратора.",
                  [("Главная", "index.html"), ("Услуги", None)], "img/arch.jpg")
-    body += f"""<section class="sec sec--l"><div class="wrap"><div class="grid3">{''.join(info(i, t, d) for i, t, d in svc)}</div></div></section>
+    body += f"""<section class="sec sec--l"><div class="wrap"><div class="grid3">{''.join(info(i, t, d, 'h2') for i, t, d in svc)}</div></div></section>
 <section class="sec sec--l" id="breakfast"><div class="wrap"><div class="bf">
   <div class="bf__photo">{ph('img/breakfast.jpg', 'Завтрак в отеле Afsun')}</div>
   <div class="bf__text">
@@ -482,7 +482,7 @@ def page_faq():
 
 
 def page_contacts():
-    cards = "".join(f'<div class="contact"><h3>{h["name"]}</h3><p>{ic("map-pin")}Самарканд</p><p>{ic("phone")}<a href="tel:{PHONE_TEL}">{PHONE}</a></p><div class="actions"><button class="btn" type="button" data-focus="{h["id"]}">На карте</button>{btn_booking("Забронировать", h["id"])}</div></div>' for h in HOTELS)
+    cards = "".join(f'<div class="contact"><h2>{h["name"]}</h2><p>{ic("map-pin")}Самарканд</p><p>{ic("phone")}<a href="tel:{PHONE_TEL}">{PHONE}</a></p><div class="actions"><button class="btn" type="button" data-focus="{h["id"]}">На карте</button>{btn_booking("Забронировать", h["id"])}</div></div>' for h in HOTELS)
     body = phero("Контакты", f"Звоните: <a href=\"tel:{PHONE_TEL}\"><b>{PHONE}</b></a>. Или оставьте номер, и мы перезвоним.",
                  [("Главная", "index.html"), ("Контакты", None)], "img/afsun-1.jpg",
                  f'<a class="btn btn--fill" href="#" data-popup="callback">Заказать звонок {ic("phone-incoming")}</a>' + btn_booking("Забронировать", cls="btn"))
