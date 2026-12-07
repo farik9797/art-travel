@@ -1,7 +1,7 @@
 :root {
   --cream: #f8f0e6; --cream-2: #f2e6d8; --card: #fffaf4; --line: #e7d8c6;
   --teal: #134a57; --teal-2: #0e3a45; --teal-ink: #eaf3f2;
-  --ink: #1f2a2e; --ink-2: #4f5b5f; --muted: #8a8f8e;
+  --ink: #1f2a2e; --ink-2: #4f5b5f; --muted: #5f676a;
   --gold: #c8964a; --tile: #2b8a9a;
   --serif: "Lora", Georgia, serif; --sans: "Manrope", system-ui, sans-serif;
   --wrap: 1240px; --pad: clamp(16px, 3.2vw, 40px);
@@ -21,7 +21,7 @@ button { cursor: pointer; }
 .wrap { max-width: var(--wrap); margin: 0 auto; padding-inline: var(--pad); }
 h1, h2, h3 { font-family: var(--serif); font-weight: 500; margin: 0; line-height: 1.12; color: var(--ink); text-wrap: balance; }
 h2 { font-size: clamp(26px, 2.6vw, 34px); }
-.kicker { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 8px; }
+.kicker { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 8px; }
 .lead { color: var(--ink-2); margin: 14px 0 22px; max-width: 34ch; }
 .ph { background: linear-gradient(135deg, #e9d6bf, #d9c0a2); }
 .ph img { width: 100%; height: 100%; object-fit: cover; }
@@ -51,7 +51,7 @@ h2 { font-size: clamp(26px, 2.6vw, 34px); }
 .menu .lucide { width: 13px; height: 13px; }
 .hdr__right { display: flex; align-items: center; gap: 16px; margin-left: auto; font-size: 13px; font-weight: 600; }
 .langs { display: flex; align-items: center; gap: 8px; }
-.langs a { opacity: .45; } .langs a[aria-current] { opacity: 1; }
+.langs a { color: var(--ink-2); } .langs a[aria-current] { color: var(--ink); font-weight: 700; }
 .sep { width: 1px; height: 18px; background: currentColor; opacity: .25; }
 .phone { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px; border: 1.5px solid currentColor; border-radius: 999px; white-space: nowrap; }
 .phone .lucide { width: 15px; height: 15px; }
@@ -71,7 +71,7 @@ h2 { font-size: clamp(26px, 2.6vw, 34px); }
 .sf { position: relative; display: flex; align-items: center; gap: 12px; padding: 8px 14px; border-radius: 12px; min-width: 0; }
 .sf:hover { background: var(--cream); }
 .sf .lucide { width: 22px; height: 22px; color: var(--ink-2); }
-.sf label { display: block; font-size: 11.5px; color: var(--muted); }
+.sf label { display: block; font-size: 13px; color: var(--muted); }
 .sf input, .sf select { display: block; width: 100%; border: 0; padding: 0; background: transparent; font-size: 13.5px; font-weight: 600; appearance: none; -webkit-appearance: none; cursor: pointer; min-width: 0; }
 .sf input:focus, .sf select:focus { outline: none; }
 .sf:focus-within { outline: 2px solid var(--gold); outline-offset: -2px; }
@@ -154,12 +154,12 @@ h2 { font-size: clamp(26px, 2.6vw, 34px); }
 .rcv { scroll-snap-align: start; background: #fff; border-radius: 14px; padding: 16px; box-shadow: var(--shadow); font-size: 13px; display: flex; flex-direction: column; gap: 8px; }
 .rcv__head { display: flex; align-items: center; gap: 10px; }
 .ava { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--cream-2); font-weight: 700; color: var(--teal); }
-.rcv b { display: block; font-size: 13px; } .rcv small { color: var(--muted); font-size: 11.5px; }
+.rcv b { display: block; font-size: 14px; } .rcv small { color: var(--muted); font-size: 13px; }
 .stars { display: flex; gap: 2px; color: var(--gold); } .stars .lucide { width: 14px; height: 14px; fill: currentColor; }
-.rcv__src { margin-top: auto; font-size: 11.5px; color: var(--muted); }
+.rcv__src { margin-top: auto; font-size: 13px; color: var(--muted); }
 .arrow { width: 36px; height: 36px; border-radius: 50%; border: 0; background: transparent; display: grid; place-items: center; }
 .arrow:hover { background: #fff; }
-.sample { margin: 2px 0 0; font-size: 11.5px; color: var(--muted); }
+.sample { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
 
 /* Terms band */
 .terms { position: relative; display: flex; align-items: center; gap: 28px; padding: 26px 34px; border-radius: 20px; background: var(--teal); color: var(--teal-ink); overflow: hidden; }
@@ -192,7 +192,7 @@ h2 { font-size: clamp(26px, 2.6vw, 34px); }
 .socials a { opacity: .9; } .socials a:hover { opacity: 1; }
 .socials .lucide { width: 20px; height: 20px; }
 .foot .phone { border-color: rgba(234,243,242,.6); }
-.foot__bottom { display: flex; flex-wrap: wrap; gap: 10px 22px; justify-content: space-between; padding-top: 16px; font-size: 12px; opacity: .8; }
+.foot__bottom { display: flex; flex-wrap: wrap; gap: 10px 22px; justify-content: space-between; padding-top: 16px; font-size: 13px; opacity: .9; }
 .foot__bottom nav { display: flex; gap: 22px; }
 
 /* Reveal */
@@ -243,7 +243,7 @@ html.lenis, html.lenis body { height: auto; }
   .hero .lead { font-size: 19px; }
   .hero__bar { margin-top: 80px; }
   .search { min-height: 92px; padding-left: 24px; }
-  .sf label { font-size: 12.5px; }
+  .sf label { font-size: 13px; }
   .sf input, .sf select { font-size: 15px; }
   .sf .lucide { width: 26px; height: 26px; }
   .search .btn--fill { height: 64px; padding: 0 60px; font-size: 16px; }
@@ -360,7 +360,7 @@ html.lenis, html.lenis body { height: auto; }
 .prose h2 { font-size: clamp(22px, 2vw, 28px); margin: 28px 0 12px; color: var(--ink); }
 .prose ul { margin: 0 0 14px; padding-left: 20px; }
 .fill { padding: 0 6px; border: 1px dashed #b9a78f; border-radius: 4px; color: var(--muted); white-space: nowrap; }
-.note { font-size: 12.5px; color: var(--muted); }
+.note { font-size: 13.5px; color: var(--muted); }
 
 /* Dropdown menu */
 .menu > li { position: relative; }
@@ -416,7 +416,7 @@ html.lenis, html.lenis body { height: auto; }
 .sight__img { aspect-ratio: 3 / 2; border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); }
 .sight h2 { font-size: clamp(24px, 2.2vw, 30px); margin-bottom: 10px; }
 .sight p { color: var(--ink-2); margin: 0 0 10px; max-width: 54ch; }
-.credit { font-size: 11.5px; color: var(--muted); }
+.credit { font-size: 13px; color: var(--muted); }
 .credit a { text-decoration: underline; }
 
 /* Contacts */
