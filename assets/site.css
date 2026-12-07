@@ -499,3 +499,10 @@ html.modal-open { overflow: hidden; }
 .variants .ph { aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; }
 .variants figcaption { margin-top: 8px; font-size: .9375rem; color: var(--ink-2); }
 @media (max-width: 640px) { .variants { grid-template-columns: minmax(0, 1fr); } }
+/* логотип клиента: маска из img/logo.png, цвет берётся из currentColor */
+.logo__mark { display: block; height: 58px; aspect-ratio: 400 / 317; background: currentColor;
+  -webkit-mask: url(../img/logo.png) center / contain no-repeat; mask: url(../img/logo.png) center / contain no-repeat; }
+.hdr .logo { color: var(--ink); }
+.foot .logo { color: #fff; }
+.foot .logo__mark { height: 72px; }
+@media (max-width: 640px) { .logo__mark { height: 46px; } }

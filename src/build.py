@@ -67,7 +67,6 @@ LIBS = """<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>"""
 
-LOGO_SVG = '<svg viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 13V9c0-4 6.7-7.5 15-7.5S32 5 32 9v4"/><path d="M8 13V10c0-2.6 4-4.6 9-4.6s9 2 9 4.6v3"/></svg>'
 
 
 def ic(name):
@@ -86,7 +85,7 @@ def header(active):
     rooms_sub = "".join(f'<li><a href="{r["url"]}">{r["plural"]}</a></li>' for r in ROOMS)
     return f"""<header class="hdr" id="hdr">
   <div class="wrap">
-    <a class="logo" href="index.html" aria-label="Afsun Hotels Group, на главную">{LOGO_SVG}<b>Afsun</b><small>HOTELS GROUP</small></a>
+    <a class="logo" href="index.html" aria-label="Afsun Hotels Group, на главную"><span class="logo__mark" aria-hidden="true"></span></a>
     <ul class="menu" id="menu">
       <li><a href="hotels.html"{cur('hotels')}>Отели {ic('chevron-down')}</a><ul class="sub">{hotels_sub}</ul></li>
       <li><a href="rooms.html"{cur('rooms')}>Номера {ic('chevron-down')}</a><ul class="sub">{rooms_sub}</ul></li>
@@ -111,7 +110,7 @@ def footer():
     return f"""<footer class="foot" id="contacts-foot">
   <div class="wrap">
     <div class="foot__top">
-      <a class="logo" href="index.html" aria-label="Afsun Hotels Group, на главную">{LOGO_SVG}<b>Afsun</b><small>HOTELS GROUP</small></a>
+      <a class="logo" href="index.html" aria-label="Afsun Hotels Group, на главную"><span class="logo__mark" aria-hidden="true"></span></a>
       <ul class="foot__links">
         <li><a href="hotels.html">Отели</a></li><li><a href="rooms.html">Номера</a></li><li><a href="samarkand.html">О Самарканде</a></li>
         <li><a href="services.html">Услуги</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contacts.html">Контакты</a></li>
