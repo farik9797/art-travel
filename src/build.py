@@ -19,13 +19,13 @@ LEAD_ENDPOINT = ""
 # Отели и категории номеров — по фото и подписям клиента (Telegram, 03.12.2026); координаты условные.
 HOTELS = [
     {"id": "afsun", "name": "Afsun Hotel", "short": "Afsun Hotel", "img": "img/afsun-1.jpg", "ll": [39.6548, 66.9757],
-     "gal": [("img/afsun-2.jpg", "Фасад"), ("img/afsun-3.jpg", "Ресепшен"), ("img/afsun-4.jpg", "Лестница"), ("img/afsun-5.jpg", "Номер Family"), ("img/afsun-6.jpg", "Ресторан")]},
+     "gal": [("img/afsun-2.jpg", "Фасад"), ("img/afsun-3.jpg", "Ресепшен"), ("img/afsun-4.jpg", "Лестница"), ("img/room-family-afsun.jpg", "Семейный номер на 3 гостей"), ("img/afsun-6.jpg", "Ресторан")]},
     {"id": "silver", "name": "Silver Guest House", "short": "Silver Guest House", "img": "img/silver-1.jpg", "ll": [39.6628, 66.9832],
-     "gal": [("img/silver-2.jpg", "Вход"), ("img/silver-3.jpg", "Ресепшен"), ("img/silver-4.jpg", "Номер Twin"), ("img/silver-5.jpg", "Номер на 6 гостей"), ("img/silver-6.jpg", "Семейный номер")]},
+     "gal": [("img/silver-2.jpg", "Вход"), ("img/silver-3.jpg", "Ресепшен"), ("img/room-twin-silver.jpg", "Номер Twin"), ("img/room-double-silver.jpg", "Номер Double"), ("img/room-family-silver.jpg", "Номер на 6 гостей")]},
     {"id": "elani", "name": "Elani Hotel", "short": "Elani Hotel", "img": "img/elani-1.jpg", "ll": [39.6505, 66.9640],
-     "gal": [("img/elani-2.jpg", "Фасад"), ("img/elani-3.jpg", "Ресепшен"), ("img/elani-4.jpg", "Лестница"), ("img/elani-5.jpg", "Номер Triple"), ("img/elani-7.jpg", "Ресторан")]},
+     "gal": [("img/elani-2.jpg", "Фасад"), ("img/elani-3.jpg", "Ресепшен"), ("img/elani-4.jpg", "Лестница"), ("img/room-triple-elani.jpg", "Номер Triple"), ("img/elani-7.jpg", "Ресторан")]},
     {"id": "art", "name": "Art Hotel", "short": "Art Hotel", "img": "img/art-1.jpg", "ll": [39.6672, 66.9900],
-     "gal": [("img/art-2.jpg", "Ресепшен"), ("img/art-3.jpg", "Холл"), ("img/art-4.jpg", "Номер Family"), ("img/art-5.jpg", "Номер на 4 гостей"), ("img/art-6.jpg", "Ресторан")]},
+     "gal": [("img/art-2.jpg", "Ресепшен"), ("img/art-3.jpg", "Холл"), ("img/room-family-art.jpg", "Номер Family"), ("img/room-family-art4.jpg", "Номер на 4 гостей"), ("img/art-6.jpg", "Ресторан")]},
 ]
 for h in HOTELS:
     h["url"] = f"hotel-{h['id']}.html"
