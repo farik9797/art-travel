@@ -31,25 +31,35 @@ for h in HOTELS:
     h["url"] = f"hotel-{h['id']}.html"
 HOTEL = {h["id"]: h for h in HOTELS}
 
-# where: (отель, вариант из подписи клиента, фото)
+# where: (отель, вариант из подписи клиента, фото, цена в сумах из прайса клиента 09.12.2026)
 ROOMS = [
     {"id": "twin", "name": "Номер Twin", "plural": "Номера Twin", "img": "img/room-twin-afsun.jpg", "guests": "2",
      "lead": "Двухместный номер с двумя отдельными кроватями. Удобно, если едете вдвоём с другом или коллегой.",
-     "where": [("afsun", "Twin", "img/room-twin-afsun.jpg"), ("silver", "Twin", "img/room-twin-silver.jpg"),
-               ("elani", "Twin", "img/room-twin-elani.jpg"), ("art", "Twin", "img/room-twin-art.jpg")]},
+     "where": [("afsun", "Twin", "img/room-twin-afsun.jpg", 700000), ("silver", "Twin", "img/room-twin-silver.jpg", 400000),
+               ("elani", "Twin", "img/room-twin-elani.jpg", 600000), ("art", "Twin", "img/room-twin-art.jpg", 500000)]},
     {"id": "double", "name": "Номер Double", "plural": "Номера Double", "img": "img/room-double-elani.jpg", "guests": "2",
-     "lead": "Двухместный номер с одной большой кроватью. В Elani Hotel есть Double с балконом, в Art Hotel — Deluxe Double.",
-     "where": [("elani", "Double с балконом", "img/room-double-elani.jpg"), ("art", "Deluxe Double", "img/room-double-art.jpg")]},
+     "lead": "Двухместный номер с одной большой кроватью. В Elani Hotel есть Double с балконом, в Art Hotel — Deluxe Double и Budget Double.",
+     "where": [("elani", "Double с балконом", "img/room-double-elani.jpg", 700000), ("art", "Deluxe Double", "img/room-double-art.jpg", 600000),
+               ("art", "Budget Double", "img/room-double-artbudget.jpg", 500000), ("silver", "Double", "img/room-double-silver.jpg", 400000)]},
     {"id": "triple", "name": "Номер Triple", "plural": "Номера Triple", "img": "img/room-triple-elani.jpg", "guests": "3",
      "lead": "Трёхместный номер для небольшой компании или семьи с ребёнком.",
-     "where": [("elani", "Triple", "img/room-triple-elani.jpg"), ("art", "Triple", "img/room-triple-art.jpg")]},
-    {"id": "family", "name": "Семейный номер", "plural": "Семейные номера", "img": "img/room-family-silver.jpg", "guests": "от 4 до 6, зависит от отеля",
-     "lead": "Номера для семьи или компании, которой удобнее жить вместе. В Silver Guest House есть номера на 6 гостей, в Art Hotel — на 4.",
-     "where": [("silver", "Номер на 6 гостей", "img/room-family-silver.jpg"), ("afsun", "Family", "img/room-family-afsun.jpg"),
-               ("art", "Family", "img/room-family-art.jpg"), ("art", "Номер на 4 гостей", "img/room-family-art4.jpg")]},
+     "where": [("elani", "Triple", "img/room-triple-elani.jpg", 750000), ("art", "Triple", "img/room-triple-art.jpg", 750000)]},
+    {"id": "family", "name": "Семейный номер", "plural": "Семейные номера", "img": "img/room-family-silver.jpg", "guests": "от 3 до 6, зависит от отеля",
+     "lead": "Номера для семьи или компании, которой удобнее жить вместе. В Afsun Hotel семейный номер на 3 гостей, в Art Hotel — на 4, в Silver Guest House — на 6.",
+     "where": [("silver", "Номер на 6 гостей", "img/room-family-silver.jpg", 800000), ("afsun", "Family на 3 гостей", "img/room-family-afsun.jpg", 900000),
+               ("art", "Family", "img/room-family-art.jpg", 700000), ("art", "Номер на 4 гостей", "img/room-family-art4.jpg", 800000)]},
+    {"id": "hostel", "name": "Место в хостеле", "plural": "Места в хостеле", "img": "img/room-hostel-silver.jpg", "hero": "img/silver-1.jpg",
+     "guests": "6 мест в комнате", "unit": "за место",
+     "lead": "Комната на 6 гостей в Silver Guest House, где можно снять одно место. Самый недорогой вариант для тех, кто путешествует один.",
+     "where": [("silver", "Хостел, комната на 6 мест", "img/room-hostel-silver.jpg", 150000)]},
 ]
 for r in ROOMS:
     r["url"] = f"room-{r['id']}.html"
+    r["from"] = min(w[3] for w in r["where"])
+
+
+def sum_(n):
+    return f"{n:,}".replace(",", "\u00a0") + "\u00a0сум"
 
 AMENITIES = [  # из брифа и макета клиента
     ("bed-double", "Уютные номера"), ("coffee", "Вкусный завтрак"), ("car", "Охраняемая парковка"),
@@ -222,12 +232,12 @@ def hcard(h):
 
 
 def rcard(r):
-    return f'<a class="rcard rv" href="{r["url"]}">{ph(r["img"], r["name"])}<div class="rcard__row"><span class="rcard__name">{r["plural"]}</span><span class="rcard__go">{ic("arrow-right")}</span></div></a>'
+    return f'<a class="rcard rv" href="{r["url"]}">{ph(r["img"], r["name"])}<div class="rcard__row"><span class="rcard__name">{r["plural"]}<small>от {sum_(r["from"])}</small></span><span class="rcard__go">{ic("arrow-right")}</span></div></a>'
 
 
-def variant(hid, label, img):
+def variant(hid, label, img, price, unit="за ночь"):
     h = HOTEL[hid]
-    return f'<figure>{ph(img, f"{h['name']}, {label}")}<figcaption><a href="{h['url']}">{h['name']}</a>, {label}</figcaption></figure>'
+    return f'<figure>{ph(img, f"{h['name']}, {label}")}<figcaption><a href="{h['url']}">{h['name']}</a>, {label}<b>{sum_(price)} {unit}</b></figcaption></figure>'
 
 
 def chips(items):
@@ -260,7 +270,7 @@ def page_home():
     for a, b in repl.items():
         assert a in body, a
         body = body.replace(a, b)
-    body = re.sub(r'<div class="cards4">\s*<a class="rcard.*?</a>\s*</div>', lambda m: '<div class="cards4">' + "".join(rcard(r) for r in ROOMS) + "</div>", body, count=1, flags=re.S)
+    body = re.sub(r'<div class="cards4">\s*<a class="rcard.*?</a>\s*</div>', lambda m: '<div class="cards4">' + "".join(rcard(r) for r in ROOMS if r["id"] != "hostel") + "</div>", body, count=1, flags=re.S)
     assert 'img/room-twin' in body
     layout("index.html", HOME_TITLE, HOME_DESC, body, "", map_=True)
 
@@ -315,6 +325,7 @@ def page_hotel(h):
     <div class="cta"><h3>Свободные даты</h3><p>Оставьте даты и телефон, администратор проверит номера и перезвонит.</p>{btn_booking('Оставить заявку', h['id'], cls='btn btn--white')}</div>
     <table class="spec"><tbody>
       <tr><th>Город</th><td>Самарканд</td></tr>
+      <tr><th>Номера</th><td>от {sum_(min(w[3] for r in ROOMS if r['id'] != 'hostel' for w in r['where'] if w[0] == h['id']))} за ночь</td></tr>
       <tr><th>Отмена</th><td>Бесплатно до 18:00 дня заезда</td></tr>
     </tbody></table>
   </aside>
@@ -345,26 +356,26 @@ def page_rooms():
   <div>
     <h2><a href="{r['url']}">{r['plural']}</a></h2>
     <p>{r['lead']}</p>
-    <p>Есть в отелях: {', '.join(dict.fromkeys(HOTEL[w[0]]['name'] for w in r['where']))}.</p>
+    <p>Есть в отелях: {', '.join(dict.fromkeys(HOTEL[w[0]]['name'] for w in r['where']))}. Цена от {sum_(r['from'])} {r.get('unit', 'за ночь')}.</p>
     {chips([('wifi', 'Wi-Fi'), ('air-vent', 'Кондиционер'), ('coffee', 'Завтрак')])}
     <div class="actions"><a class="btn" href="{r['url']}">Подробнее {ic('arrow-right')}</a>{btn_booking('Забронировать', room=r['id'])}</div>
   </div>
 </article>""")
     body = phero("Номера в отелях Afsun",
-                 "Twin, Double, Triple и семейные номера на 4–6 гостей. Цена зависит от отеля и дат, её назовёт администратор.",
+                 "Twin, Double, Triple, семейные номера на 3–6 гостей и места в хостеле. Наличие на ваши даты подтвердит администратор.",
                  [("Главная", "index.html"), ("Номера", None)], "img/room-twin-art.jpg", btn_booking("Подобрать номер"))
     body += f'<section class="sec sec--l"><div class="wrap">{"".join(rows)}</div></section>'
-    layout("rooms.html", "Номера в отелях Afsun в Самарканде", "Номера Twin, Double, Triple и семейные номера на 4–6 гостей в отелях Afsun Hotels Group в Самарканде. Бесплатная отмена до 18:00 дня заезда.", body, "rooms")
+    layout("rooms.html", "Номера в отелях Afsun в Самарканде", "Номера Twin, Double, Triple, семейные номера на 3–6 гостей и хостел в отелях Afsun Hotels Group в Самарканде. Цены от 150 000 сум, бесплатная отмена до 18:00 дня заезда.", body, "rooms")
 
 
 def page_room(r):
     others = [x for x in ROOMS if x["id"] != r["id"]]
-    body = phero(r["plural"], r["lead"], [("Главная", "index.html"), ("Номера", "rooms.html"), (r["plural"], None)], r["img"],
+    body = phero(r["plural"], r["lead"], [("Главная", "index.html"), ("Номера", "rooms.html"), (r["plural"], None)], r.get("hero", r["img"]),
                  btn_booking("Забронировать", room=r["id"]))
     body += f"""
 <section class="sec sec--l"><div class="wrap room">
   <div>
-    <div class="variants">{''.join(variant(*w) for w in r['where'])}</div>
+    <div class="variants">{''.join(variant(*w, unit=r.get('unit', 'за ночь')) for w in r['where'])}</div>
     <div class="shead" style="margin-top:28px"><h2>Что в номере</h2></div>
     <div class="grid2">
       {info('wifi', 'Wi-Fi', 'Бесплатный, во всех номерах')}
@@ -375,7 +386,7 @@ def page_room(r):
   <aside class="side">
     <table class="spec"><tbody>
       <tr><th>Гостей</th><td>{r['guests']}</td></tr>
-      <tr><th>Цена за ночь</th><td>по запросу</td></tr>
+      <tr><th>Цена</th><td>от {sum_(r['from'])} {r.get('unit', 'за ночь')}</td></tr>
       <tr><th>Отмена</th><td>Бесплатно до 18:00 дня заезда</td></tr>
     </tbody></table>
     <div class="cta"><h3>Забронировать</h3><p>Выберите отель и даты, администратор подтвердит бронь.</p>{btn_booking('Оставить заявку', room=r['id'], cls='btn btn--white')}</div>
