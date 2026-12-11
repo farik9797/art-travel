@@ -27,7 +27,7 @@ HOTELS = [
      "gal": [("img/silver-2.jpg", "Вход"), ("img/silver-3.jpg", "Ресепшен"), ("img/silver-4.jpg", "Лестница"), ("img/silver-5.jpg", "Номер на 6 гостей"), ("img/silver-6.jpg", "Номер Twin")], "phone": "+998 95 560 66 11", "yt": "0Idj9xr_lmo"},
     {"id": "elani", "name": "Elani Hotel", "short": "Elani Hotel", "img": "img/elani-1.jpg", "ll": [39.655222, 66.925753],
      "gal": [("img/elani-2.jpg", "Вход"), ("img/elani-3.jpg", "Ресепшен"), ("img/elani-4.jpg", "Лестница"), ("img/elani-5.jpg", "Ресторан"), ("img/elani-6.jpg", "Ресторан")], "phone": "+998 95 261 66 11", "yt_channel": "https://www.youtube.com/@elanihotel"},
-    {"id": "art", "name": "Art Hotel", "short": "Art Hotel", "img": "img/art-1.jpg", "ll": [39.665717, 66.936693],
+    {"id": "art", "name": "Art Samarqand Hotel", "short": "Art Samarqand Hotel", "img": "img/art-1.jpg", "ll": [39.665717, 66.936693],
      "gal": [("img/art-2.jpg", "Фасад"), ("img/art-3.jpg", "Ресепшен"), ("img/art-4.jpg", "Холл"), ("img/art-5.jpg", "Ресторан"), ("img/art-6.jpg", "Ресторан")], "phone": "+998 95 560 11 66", "yt": "6TB4gYVyXhY"},
 ]
 for h in HOTELS:
@@ -42,14 +42,14 @@ ROOMS = [
      "where": [("afsun", "Twin", "img/room-twin-afsun.jpg", 700000), ("silver", "Twin", "img/room-twin-silver.jpg", 400000),
                ("elani", "Twin", "img/room-twin-elani.jpg", 600000), ("art", "Twin", "img/room-twin-art.jpg", 500000)]},
     {"id": "double", "name": "Номер Double", "plural": "Номера Double", "img": "img/room-double-elani.jpg", "guests": "2",
-     "lead": "Двухместный номер с одной большой кроватью. В Elani Hotel есть Double с балконом, в Art Hotel — Deluxe Double и Budget Double.",
+     "lead": "Двухместный номер с одной большой кроватью. В Elani Hotel есть Double с балконом, в Art Samarqand Hotel — Deluxe Double и Budget Double.",
      "where": [("elani", "Double с балконом", "img/room-double-elani.jpg", 700000), ("art", "Deluxe Double", "img/room-double-art.jpg", 600000),
                ("art", "Budget Double", "img/room-double-artbudget.jpg", 500000), ("silver", "Double", "img/room-double-silver.jpg", 400000)]},
     {"id": "triple", "name": "Номер Triple", "plural": "Номера Triple", "img": "img/room-triple-elani.jpg", "guests": "3",
      "lead": "Трёхместный номер для небольшой компании или семьи с ребёнком.",
      "where": [("elani", "Triple", "img/room-triple-elani.jpg", 750000), ("art", "Triple", "img/room-triple-art.jpg", 750000)]},
     {"id": "family", "name": "Семейный номер", "plural": "Семейные номера", "img": "img/room-family-silver.jpg", "guests": "от 3 до 6, зависит от отеля",
-     "lead": "Номера для семьи или компании, которой удобнее жить вместе. В Afsun Hotel семейный номер на 3 гостей, в Art Hotel — на 4, в Silver Guest House — на 6.",
+     "lead": "Номера для семьи или компании, которой удобнее жить вместе. В Afsun Hotel семейный номер на 3 гостей, в Art Samarqand Hotel — на 4, в Silver Guest House — на 6.",
      "where": [("silver", "Номер на 6 гостей", "img/room-family-silver.jpg", 800000), ("afsun", "Family на 3 гостей", "img/room-family-afsun.jpg", 900000),
                ("art", "Family", "img/room-family-art.jpg", 700000), ("art", "Номер на 4 гостей", "img/room-family-art4.jpg", 800000)]},
     {"id": "hostel", "name": "Место в хостеле", "plural": "Места в хостеле", "img": "img/room-hostel-silver.jpg", "hero": "img/silver-1.jpg",
@@ -333,7 +333,7 @@ def page_hotels():
   <div class="map" data-map="{','.join(h['id'] for h in HOTELS)}" role="region" aria-label="Карта отелей Afsun"></div>
   <ul class="hlist">{''.join(f'<li><button type="button" data-focus="{h["id"]}" aria-pressed="false">{ph(h["img"])}{h["name"]}</button></li>' for h in HOTELS)}</ul>
 </div></section>"""
-    layout("hotels.html", "Отели Afsun Hotels Group в Самарканде", "Четыре отеля Afsun Hotels Group в Самарканде: Afsun Hotel, Silver Guest House, Elani Hotel и Art Hotel. Уютные номера, завтрак, охраняемая парковка и онлайн-бронирование.", body, "hotels", map_=True)
+    layout("hotels.html", "Отели Afsun Hotels Group в Самарканде", "Четыре отеля Afsun Hotels Group в Самарканде: Afsun Hotel, Silver Guest House, Elani Hotel и Art Samarqand Hotel. Уютные номера, завтрак, охраняемая парковка и онлайн-бронирование.", body, "hotels", map_=True)
 
 
 def page_hotel(h):
