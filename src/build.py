@@ -8,6 +8,9 @@
 import json
 import re
 from pathlib import Path
+from datetime import date
+
+YEAR = date.today().year
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = Path(__file__).resolve().parent
@@ -149,7 +152,7 @@ def footer():
       <a class="phone" href="tel:{PHONE_TEL}">{ic('phone')}<span>{PHONE}</span></a>
     </div>
     <div class="foot__bottom">
-      <span>© 2025 Afsun Hotels Group. Все права защищены.</span>
+      <span>© {YEAR} Afsun Hotels Group. Все права защищены.</span>
       <nav><a href="privacy.html">Политика конфиденциальности</a><a href="terms.html">Условия проживания</a><a href="offer.html">Публичная оферта</a></nav>
     </div>
   </div>
@@ -204,7 +207,7 @@ def layout(fname, title, desc, body, active="", map_=False):
 {CDN}
 {LEAFLET_CSS if map_ else ''}
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="assets/site.css?v=20261211f">
+<link rel="stylesheet" href="assets/site.css?v=20261211h">
 </head>
 <body class="no-js">
 {header(active)}
@@ -216,7 +219,7 @@ def layout(fname, title, desc, body, active="", map_=False):
 <script>window.AFSUN = {json.dumps(data, ensure_ascii=False)};</script>
 {LEAFLET_JS if map_ else ''}
 {LIBS}
-<script src="assets/site.js?v=20261211f"></script>
+<script src="assets/site.js?v=20261211h"></script>
 </body>
 </html>
 """

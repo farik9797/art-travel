@@ -189,7 +189,7 @@ h2 { font-size: clamp(26px, 2.6vw, 34px); }
 .foot .logo b { color: #fff; }
 .foot__links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0 auto; padding: 0; list-style: none; font-size: 13px; }
 .foot__links a:hover, .foot__bottom a:hover { color: #fff; text-decoration: underline; }
-.socials { display: flex; gap: 14px; }
+.socials { display: flex; gap: 4px; margin-left: -10px; }
 .socials a { opacity: .9; } .socials a:hover { opacity: 1; }
 .socials .lucide { width: 20px; height: 20px; }
 .foot .phone { border-color: rgba(234,243,242,.6); }
@@ -217,7 +217,7 @@ html.lenis, html.lenis body { height: auto; }
 .tile:hover .lucide { animation: wiggle .7s ease-in-out; color: var(--teal); }
 .terms__ic { transition: transform .5s cubic-bezier(.16,1,.3,1); }
 .terms:hover .terms__ic { transform: rotate(-6deg) scale(1.05); }
-.socials a { display: inline-block; transition: transform .3s cubic-bezier(.16,1,.3,1); }
+.socials a { display: grid; place-items: center; width: 40px; height: 40px; transition: transform .3s cubic-bezier(.16,1,.3,1); }
 .socials a:hover { transform: translateY(-3px) rotate(-8deg); }
 .phone .lucide { transform-origin: 50% 50%; }
 .phone:hover .lucide { animation: ring .8s ease-in-out; }
@@ -313,6 +313,9 @@ html.lenis, html.lenis body { height: auto; }
   .hero { padding-top: 110px; }
   .hero::before { background: linear-gradient(180deg, rgba(248,240,230,.9) 0%, rgba(248,240,230,.6) 45%, rgba(248,240,230,.15) 70%); }
   .phone span { display: none; } .phone { width: 40px; padding: 0; justify-content: center; }
+  .foot .phone { width: auto; padding: 0 16px; } .foot .phone span { display: inline; }
+  .cards4 .rcard__go { display: none; }
+  .rcard__name small { white-space: nowrap; }
   .cards4 { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
   .search { grid-template-columns: 1fr; }
   .bf { grid-template-columns: 1fr; }
@@ -450,6 +453,7 @@ html.modal-open { overflow: hidden; }
 .fld input, .fld select, .fld textarea { width: 100%; min-height: 48px; padding: 10px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; font-size: 15px; transition: border-color .2s; }
 .fld textarea { min-height: 84px; resize: vertical; }
 .fld input:focus, .fld select:focus, .fld textarea:focus { outline: none; border-color: var(--teal); }
+.fld select { appearance: none; -webkit-appearance: none; padding-right: 42px; cursor: pointer; text-overflow: ellipsis; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1.5l5 5 5-5' stroke='%231f2a2e' fill='none' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 16px center; }
 .fld [aria-invalid="true"] { border-color: #c0392b; }
 .lf[data-mode="callback"] .only-booking { display: none; }
 .check { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--ink-2); }
