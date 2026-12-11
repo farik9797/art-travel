@@ -121,6 +121,7 @@
     const icon = L.divIcon({ className: 'drop', html: '<svg width="26" height="34" viewBox="0 0 26 34"><path d="M13 0C5.8 0 0 5.6 0 12.6 0 22 13 34 13 34s13-12 13-21.4C26 5.6 20.2 0 13 0z" fill="#134a57"/><circle cx="13" cy="12.5" r="4.5" fill="#fff"/></svg>', iconSize: [26, 34], iconAnchor: [13, 34], popupAnchor: [0, -30] });
     const markers = {};
     list.forEach((h) => { markers[h.id] = L.marker(h.ll, { icon }).addTo(map).bindPopup(`<a class="pin" href="${h.url}"><img src="${h.img}" alt="" onerror="this.remove()">${h.name}</a>`, { closeButton: false }); });
+    if (list.length > 1) map.fitBounds(list.map((h) => h.ll), { padding: [40, 40] });
     if (list[0]) markers[list[0].id].openPopup();
     const scope = el.closest('section') || document;
     $$('[data-focus]', scope).forEach((b) => b.addEventListener('click', () => {

@@ -16,15 +16,15 @@ PHONE, PHONE_TEL = "+998 95 917 66 11", "+998959176611"  # общего номе
 # Адрес Cloudflare Worker из ../telegram-worker (заявки в Telegram). Пусто = форма не отправляет.
 LEAD_ENDPOINT = ""
 
-# Отели и категории номеров — по фото и подписям клиента (Telegram, 03.12.2026); координаты условные.
+# Отели и категории номеров — по фото и подписям клиента (Telegram, 03.12.2026); координаты — точки клиента из Telegram, 11.12.2026.
 HOTELS = [
-    {"id": "afsun", "name": "Afsun Hotel", "short": "Afsun Hotel", "img": "img/afsun-1.jpg", "ll": [39.6548, 66.9757],
+    {"id": "afsun", "name": "Afsun Hotel", "short": "Afsun Hotel", "img": "img/afsun-1.jpg", "ll": [39.643748, 66.955597],
      "gal": [("img/afsun-2.jpg", "Вход"), ("img/afsun-3.jpg", "Ресепшен"), ("img/afsun-4.jpg", "Лестница"), ("img/afsun-5.jpg", "Ресторан"), ("img/afsun-6.jpg", "Завтрак")], "phone": "+998 95 917 66 11", "yt": "ajcZWwvC9eg"},
-    {"id": "silver", "name": "Silver Guest House", "short": "Silver Guest House", "img": "img/silver-1.jpg", "ll": [39.6628, 66.9832],
+    {"id": "silver", "name": "Silver Guest House", "short": "Silver Guest House", "img": "img/silver-1.jpg", "ll": [39.642360, 66.961605],
      "gal": [("img/silver-2.jpg", "Вход"), ("img/silver-3.jpg", "Ресепшен"), ("img/silver-4.jpg", "Лестница"), ("img/silver-5.jpg", "Номер на 6 гостей"), ("img/silver-6.jpg", "Номер Twin")], "phone": "+998 95 560 66 11", "yt": "0Idj9xr_lmo"},
-    {"id": "elani", "name": "Elani Hotel", "short": "Elani Hotel", "img": "img/elani-1.jpg", "ll": [39.6505, 66.9640],
+    {"id": "elani", "name": "Elani Hotel", "short": "Elani Hotel", "img": "img/elani-1.jpg", "ll": [39.655222, 66.925753],
      "gal": [("img/elani-2.jpg", "Вход"), ("img/elani-3.jpg", "Ресепшен"), ("img/elani-4.jpg", "Лестница"), ("img/elani-5.jpg", "Ресторан"), ("img/elani-6.jpg", "Ресторан")], "phone": "+998 95 261 66 11", "yt_channel": "https://www.youtube.com/@elanihotel"},
-    {"id": "art", "name": "Art Hotel", "short": "Art Hotel", "img": "img/art-1.jpg", "ll": [39.6672, 66.9900],
+    {"id": "art", "name": "Art Hotel", "short": "Art Hotel", "img": "img/art-1.jpg", "ll": [39.665717, 66.936693],
      "gal": [("img/art-2.jpg", "Фасад"), ("img/art-3.jpg", "Ресепшен"), ("img/art-4.jpg", "Холл"), ("img/art-5.jpg", "Ресторан"), ("img/art-6.jpg", "Ресторан")], "phone": "+998 95 560 11 66", "yt": "6TB4gYVyXhY"},
 ]
 for h in HOTELS:
@@ -181,7 +181,7 @@ def layout(fname, title, desc, body, active="", map_=False):
 {CDN}
 {LEAFLET_CSS if map_ else ''}
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=20261211">
 </head>
 <body class="no-js">
 {header(active)}
@@ -193,7 +193,7 @@ def layout(fname, title, desc, body, active="", map_=False):
 <script>window.AFSUN = {json.dumps(data, ensure_ascii=False)};</script>
 {LEAFLET_JS if map_ else ''}
 {LIBS}
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=20261211"></script>
 </body>
 </html>
 """
@@ -350,7 +350,7 @@ def page_hotel(h):
 <section class="sec sec--l" id="map"><div class="wrap">
   <div class="shead"><h2>Расположение</h2></div>
   <div class="map map--tall" data-map="{h['id']}" role="region" aria-label="{h['name']} на карте"></div>
-  <p class="note">Точка на карте условная, поставим по точному адресу.</p>
+  <p><a class="btn" href="https://maps.google.com/?q={h['ll'][0]},{h['ll'][1]}" target="_blank" rel="noopener">Открыть в Google Картах {ic('arrow-up-right')}</a></p>
 </div></section>
 <section class="sec sec--l"><div class="wrap">
   <div class="shead"><h2>Другие отели Afsun</h2></div>
@@ -506,14 +506,13 @@ def page_faq():
 
 
 def page_contacts():
-    cards = "".join(f'<div class="contact"><h2>{h["name"]}</h2><p>{ic("map-pin")}Самарканд</p><p>{ic("phone")}<a href="tel:{h["tel"]}">{h["phone"]}</a></p><div class="actions"><button class="btn" type="button" data-focus="{h["id"]}">На карте</button>{btn_booking("Забронировать", h["id"])}</div></div>' for h in HOTELS)
+    cards = "".join(f'<div class="contact"><h2>{h["name"]}</h2><p>{ic("map-pin")}<a href="https://maps.google.com/?q={h["ll"][0]},{h["ll"][1]}" target="_blank" rel="noopener">Самарканд, на карте</a></p><p>{ic("phone")}<a href="tel:{h["tel"]}">{h["phone"]}</a></p><div class="actions"><button class="btn" type="button" data-focus="{h["id"]}">На карте</button>{btn_booking("Забронировать", h["id"])}</div></div>' for h in HOTELS)
     body = phero("Контакты", "У каждого отеля свой телефон, номера ниже. Или оставьте свой, и мы перезвоним.",
                  [("Главная", "index.html"), ("Контакты", None)], "img/afsun-1.jpg",
                  f'<a class="btn btn--fill" href="#" data-popup="callback">Заказать звонок {ic("phone-incoming")}</a>' + btn_booking("Забронировать", cls="btn"))
     body += f"""<section class="sec sec--l"><div class="wrap">
   <div class="grid2">{cards}</div>
   <div class="map map--tall" data-map="{','.join(h['id'] for h in HOTELS)}" role="region" aria-label="Отели Afsun на карте" style="margin-top:22px"></div>
-  <p class="note">Точки на карте условные, поставим по точным адресам.</p>
 </div></section>"""
     layout("contacts.html", "Контакты Afsun Hotels Group в Самарканде", "Телефоны отелей Afsun Hotels Group в Самарканде. Заявка на бронирование и обратный звонок.", body, "contacts", map_=True)
 
