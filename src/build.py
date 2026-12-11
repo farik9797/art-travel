@@ -59,6 +59,22 @@ for r in ROOMS:
     r["from"] = min(w[3] for w in r["where"])
 
 
+# (отель, вариант) -> папка img/rooms/<папка>/ с фото из архива клиента «AFSUN HOTELS» (10.12.2026)
+ROOM_GAL = {
+    ("afsun", "Twin"): "afsun-twin", ("afsun", "Family на 3 гостей"): "afsun-family",
+    ("silver", "Twin"): "silver-twin", ("silver", "Номер на 6 гостей"): "silver-family6", ("silver", "Хостел, комната на 6 мест"): "silver-hostel",
+    ("elani", "Twin"): "elani-twin", ("elani", "Double с балконом"): "elani-double", ("elani", "Triple"): "elani-triple",
+    ("art", "Twin"): "art-twin", ("art", "Deluxe Double"): "art-deluxe", ("art", "Triple"): "art-triple",
+    ("art", "Family"): "art-family", ("art", "Номер на 4 гостей"): "art-4",
+}
+assert all(k in [(w[0], w[1]) for r in ROOMS for w in r["where"]] for k in ROOM_GAL), "ROOM_GAL не совпадает с ROOMS"
+
+
+def room_photos(hid, label, img):
+    d = ROOT / "img" / "rooms" / ROOM_GAL.get((hid, label), "-")
+    return [img] + [f"img/rooms/{d.name}/{f.name}" for f in sorted(d.glob("*.jpg"))]
+
+
 def sum_(n):
     return f"{n:,}".replace(",", "\u00a0") + "\u00a0сум"
 
@@ -142,6 +158,12 @@ def footer():
 
 def popup():
     return f"""<dialog class="modal" id="lead" aria-labelledby="leadTitle">
+<div class="lead__wrap">
+  <div class="lroom" id="leadRoom" hidden>
+    <div class="lroom__gal" id="lrGal" tabindex="0" aria-label="Фото номера"></div>
+    <div class="lroom__nav"><button type="button" id="lrPrev" aria-label="Предыдущее фото">{ic('chevron-left')}</button><span id="lrCount"></span><button type="button" id="lrNext" aria-label="Следующее фото">{ic('chevron-right')}</button></div>
+    <div class="lroom__info"><h3 id="lrTitle"></h3><p class="lroom__price" id="lrPrice"></p><p class="lroom__tel">{ic('phone')}<a id="lrTel" href="#"></a></p></div>
+  </div>
   <form class="lf" id="leadForm" data-mode="booking" data-endpoint="{LEAD_ENDPOINT}" novalidate>
     <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
     <button class="lead__close" type="button" id="leadClose" aria-label="Закрыть">{ic('x')}</button>
@@ -166,6 +188,7 @@ def popup():
     <p class="lead__note" id="leadNote" aria-live="polite"></p>
     <p class="lead__meta only-booking">{ic('shield-check')}Бесплатная отмена до 18:00 дня заезда</p>
   </form>
+</div>
 </dialog>"""
 
 
@@ -181,7 +204,7 @@ def layout(fname, title, desc, body, active="", map_=False):
 {CDN}
 {LEAFLET_CSS if map_ else ''}
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="assets/site.css?v=20261211">
+<link rel="stylesheet" href="assets/site.css?v=20261211f">
 </head>
 <body class="no-js">
 {header(active)}
@@ -193,7 +216,7 @@ def layout(fname, title, desc, body, active="", map_=False):
 <script>window.AFSUN = {json.dumps(data, ensure_ascii=False)};</script>
 {LEAFLET_JS if map_ else ''}
 {LIBS}
-<script src="assets/site.js?v=20261211"></script>
+<script src="assets/site.js?v=20261211f"></script>
 </body>
 </html>
 """
@@ -226,6 +249,15 @@ def phero(title, lead, crumb_items, img=None, actions=""):
 def btn_booking(text="Забронировать", hotel="", room="", cls="btn btn--fill"):
     attrs = (f' data-hotel="{hotel}"' if hotel else "") + (f' data-room="{room}"' if room else "")
     return f'<a class="{cls}" href="#" data-popup="booking"{attrs}>{text} {ic("arrow-right")}</a>'
+
+
+def vcard(r, w):
+    hid, label, img, price = w
+    title = label if "А" <= label[0] <= "я" else "Номер " + label
+    pr = f"{sum_(price)} {r.get('unit', 'за ночь')}"
+    return (f'<a class="rcard rv" href="#" data-popup="booking" data-hotel="{hid}" data-room="{r["id"]}" data-variant="{title}" '
+            f'data-price="{pr}" data-photos="{"|".join(room_photos(hid, label, img))}">{ph(img, title)}'
+            f'<div class="rcard__row"><span class="rcard__name">{title}<small>{pr}</small></span><span class="rcard__go">{ic("images")}</span></div></a>')
 
 
 def hcard(h):
@@ -343,8 +375,8 @@ def page_hotel(h):
   </aside>
 </div></section>
 <section class="sec sec--l sec--band"><div class="wrap">
-  <div class="shead"><h2>Номера</h2></div>
-  <div class="cards4">{''.join(rcard(r) for r in my_rooms)}</div>
+  <div class="shead"><h2>Номера и цены</h2></div>
+  <div class="grid3">{''.join(vcard(r, w) for r in ROOMS for w in r['where'] if w[0] == h['id'])}</div>
 </div></section>
 {video}
 <section class="sec sec--l" id="map"><div class="wrap">

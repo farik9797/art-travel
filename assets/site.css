@@ -509,3 +509,27 @@ html.modal-open { overflow: hidden; }
 .foot .logo__mark { height: 72px; }
 @media (max-width: 640px) { .logo__mark { height: 46px; } }
 .yt { display: block; width: 100%; max-width: 340px; aspect-ratio: 9 / 16; border: 0; border-radius: 14px; background: var(--ink); }
+/* окно заявки с номером: галерея слева, форма справа */
+.modal.has-room { width: min(1040px, calc(100% - 24px)); }
+.has-room .lead__wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+.lroom { display: flex; flex-direction: column; gap: 12px; padding: 18px 0 18px 18px; min-width: 0; }
+.lroom[hidden] { display: none; }
+.lroom__gal { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; border-radius: 14px; background: var(--ink); scrollbar-width: none; }
+.lroom__gal::-webkit-scrollbar { display: none; }
+.lroom__gal:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.lroom__gal img { flex: 0 0 100%; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; scroll-snap-align: start; }
+.lroom__nav { display: flex; align-items: center; justify-content: center; gap: 14px; font-size: 14px; color: var(--ink-2); }
+.lroom__nav button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line, rgba(0,0,0,.12)); background: #fff; display: grid; place-items: center; cursor: pointer; transition: transform .2s; }
+.lroom__nav button:hover { transform: scale(1.06); }
+.lroom__nav button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.lroom__info h3 { font-size: 22px; margin: 0 0 4px; }
+.lroom__price { margin: 0 0 6px; font-weight: 700; font-size: 17px; }
+.lroom__tel { display: flex; gap: 8px; align-items: center; margin: 0; }
+.lroom__tel a { font-weight: 600; text-decoration: underline; }
+.lroom__tel .lucide { width: 18px; height: 18px; color: var(--gold); }
+@media (max-width: 860px) {
+  .has-room .lead__wrap { grid-template-columns: 1fr; }
+  .lroom { padding: 14px 14px 0; }
+}
+.has-room .lf { position: static; }
+.has-room .lead__close { z-index: 2; }

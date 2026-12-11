@@ -39,11 +39,38 @@
     $('#leadTitle').textContent = m.title; $('#leadSub').textContent = m.sub; $('#leadSubmit').textContent = m.btn;
     note.textContent = ''; note.className = 'lead__note';
     ['hotel', 'room', 'checkin', 'checkout', 'guests'].forEach((k) => { if (preset[k] !== undefined) f(k).value = preset[k]; });
+    showRoom(preset);
     $$('[aria-invalid]', form).forEach((el) => el.removeAttribute('aria-invalid'));
     dlg.showModal(); document.documentElement.classList.add('modal-open');
     if (lenis) lenis.stop();
-    setTimeout(() => (mode === 'callback' ? f('name') : (f('checkin').value ? f('name') : f('checkin'))).focus(), 60);
+    setTimeout(() => (mode === 'callback' ? f('name') : (f('checkin').value ? f('name') : f('checkin'))).focus({ preventScroll: true }), 60);
+    setTimeout(() => { dlg.scrollTop = 0; }, 80); // на телефоне сначала фото номера, потом форма
   }
+  /* Блок номера в окне заявки: галерея, цена и телефон отеля (карточки на странице отеля) */
+  const room = $('#leadRoom'), gal = $('#lrGal');
+  const hotelOf = (id) => D.hotels.find((h) => h.id === id) || { phone: D.phone, tel: D.phoneTel };
+  function showRoom(p) {
+    const on = !!p.photos;
+    room.hidden = !on; dlg.classList.toggle('has-room', on);
+    if (!on) { delete form.dataset.variant; return; }
+    form.dataset.variant = p.variant;
+    const h = hotelOf(p.hotel);
+    gal.innerHTML = p.photos.split('|').map((src, i) => `<img src="${src}" alt="${p.variant}, фото ${i + 1}"${i ? ' loading="lazy"' : ''}>`).join('');
+    gal.scrollLeft = 0;
+    $('#lrTitle').textContent = `${h.name}, ${p.variant}`;
+    $('#lrPrice').textContent = p.price;
+    $('#lrTel').textContent = h.phone; $('#lrTel').href = `tel:${h.tel}`;
+    countRoom();
+  }
+  const countRoom = () => { const n = gal.children.length; $('#lrCount').textContent = `${Math.round(gal.scrollLeft / (gal.clientWidth || 1)) + 1} / ${n}`; };
+  gal.addEventListener('scroll', countRoom, { passive: true });
+  const step = (d) => gal.scrollBy({ left: d * gal.clientWidth, behavior: reduceMotion ? 'auto' : 'smooth' });
+  // сменили отель или номер в форме: фото прежнего номера больше не к месту
+  ['hotel', 'room'].forEach((k) => f(k).addEventListener('change', () => showRoom({})));
+  $('#lrPrev').addEventListener('click', () => step(-1));
+  $('#lrNext').addEventListener('click', () => step(1));
+  gal.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+
   const closeLead = () => dlg.close();
   dlg.addEventListener('close', () => { document.documentElement.classList.remove('modal-open'); if (lenis) lenis.start(); });
   dlg.addEventListener('click', (e) => { if (e.target === dlg) closeLead(); });
@@ -51,7 +78,8 @@
   document.addEventListener('click', (e) => {
     const t = e.target.closest('[data-popup]'); if (!t) return;
     e.preventDefault();
-    openLead(t.dataset.popup, { hotel: t.dataset.hotel, room: t.dataset.room });
+    const { hotel, room: rm, variant, price, photos } = t.dataset;
+    openLead(t.dataset.popup, { hotel, room: rm, variant, price, photos });
   });
 
   // phone mask: +998 XX XXX XX XX
@@ -73,20 +101,21 @@
     if (!f('name').value.trim()) return bad(f('name'), 'Напишите, как к вам обращаться.');
     if (f('phone').value.replace(/\D/g, '').length < 12) return bad(f('phone'), 'Проверьте номер: нужен формат +998 XX XXX XX XX.');
     if (!f('consent').checked) return bad(f('consent'), 'Нужно согласие на обработку персональных данных.');
+    const hp = hotelOf(f('hotel').value);
     if (!form.dataset.endpoint) {
-      note.innerHTML = `Заявка не отправлена: форма пока не подключена. Позвоните нам: <a href="tel:${D.phoneTel}">${D.phone}</a>.`;
+      note.innerHTML = `Заявка не отправлена: форма пока не подключена. Позвоните нам: <a href="tel:${hp.tel}">${hp.phone}</a>.`;
       note.className = 'lead__note is-warn'; return;
     }
     const fd = new FormData(form);
     const label = (k) => { const s = f(k); return s.value ? s.options[s.selectedIndex].text : ''; };
     fd.set('mode', form.dataset.mode);
     fd.set('page', location.href);
-    if (booking) { fd.set('hotel', label('hotel')); fd.set('room', label('room')); }
+    if (booking) { fd.set('hotel', label('hotel')); fd.set('room', form.dataset.variant || label('room')); }
     else ['hotel', 'room', 'checkin', 'checkout', 'guests', 'comment'].forEach((k) => fd.delete(k));
     fd.delete('consent');
     const btn = $('#leadSubmit'); btn.disabled = true;
     note.textContent = 'Отправляем…'; note.className = 'lead__note';
-    const fail = () => { note.innerHTML = `Не получилось отправить. Позвоните нам: <a href="tel:${D.phoneTel}">${D.phone}</a>.`; note.className = 'lead__note is-error'; };
+    const fail = () => { note.innerHTML = `Не получилось отправить. Позвоните нам: <a href="tel:${hp.tel}">${hp.phone}</a>.`; note.className = 'lead__note is-error'; };
     fetch(form.dataset.endpoint, { method: 'POST', body: fd })
       .then((r) => {
         if (!r.ok) return fail();

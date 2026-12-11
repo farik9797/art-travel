@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="assets/site.css?v=20261211">
+<link rel="stylesheet" href="assets/site.css?v=20261211f">
 </head>
 <body class="no-js">
 <header class="hdr" id="hdr">
@@ -68,8 +68,8 @@
   </aside>
 </div></section>
 <section class="sec sec--l sec--band"><div class="wrap">
-  <div class="shead"><h2>Номера</h2></div>
-  <div class="cards4"><a class="rcard rv" href="room-twin.html"><div class="ph"><img src="img/room-twin-afsun.jpg" alt="Номер Twin" loading="lazy" onerror="this.remove()"></div><div class="rcard__row"><span class="rcard__name">Номера Twin<small>от 400 000 сум</small></span><span class="rcard__go"><i data-lucide="arrow-right"></i></span></div></a><a class="rcard rv" href="room-double.html"><div class="ph"><img src="img/room-double-elani.jpg" alt="Номер Double" loading="lazy" onerror="this.remove()"></div><div class="rcard__row"><span class="rcard__name">Номера Double<small>от 400 000 сум</small></span><span class="rcard__go"><i data-lucide="arrow-right"></i></span></div></a><a class="rcard rv" href="room-triple.html"><div class="ph"><img src="img/room-triple-elani.jpg" alt="Номер Triple" loading="lazy" onerror="this.remove()"></div><div class="rcard__row"><span class="rcard__name">Номера Triple<small>от 750 000 сум</small></span><span class="rcard__go"><i data-lucide="arrow-right"></i></span></div></a></div>
+  <div class="shead"><h2>Номера и цены</h2></div>
+  <div class="grid3"><a class="rcard rv" href="#" data-popup="booking" data-hotel="elani" data-room="twin" data-variant="Номер Twin" data-price="600 000 сум за ночь" data-photos="img/room-twin-elani.jpg|img/rooms/elani-twin/01.jpg|img/rooms/elani-twin/02.jpg|img/rooms/elani-twin/03.jpg|img/rooms/elani-twin/04.jpg|img/rooms/elani-twin/05.jpg|img/rooms/elani-twin/06.jpg"><div class="ph"><img src="img/room-twin-elani.jpg" alt="Номер Twin" loading="lazy" onerror="this.remove()"></div><div class="rcard__row"><span class="rcard__name">Номер Twin<small>600 000 сум за ночь</small></span><span class="rcard__go"><i data-lucide="images"></i></span></div></a><a class="rcard rv" href="#" data-popup="booking" data-hotel="elani" data-room="double" data-variant="Номер Double с балконом" data-price="700 000 сум за ночь" data-photos="img/room-double-elani.jpg|img/rooms/elani-double/01.jpg|img/rooms/elani-double/02.jpg|img/rooms/elani-double/03.jpg|img/rooms/elani-double/04.jpg|img/rooms/elani-double/05.jpg"><div class="ph"><img src="img/room-double-elani.jpg" alt="Номер Double с балконом" loading="lazy" onerror="this.remove()"></div><div class="rcard__row"><span class="rcard__name">Номер Double с балконом<small>700 000 сум за ночь</small></span><span class="rcard__go"><i data-lucide="images"></i></span></div></a><a class="rcard rv" href="#" data-popup="booking" data-hotel="elani" data-room="triple" data-variant="Номер Triple" data-price="750 000 сум за ночь" data-photos="img/room-triple-elani.jpg|img/rooms/elani-triple/01.jpg|img/rooms/elani-triple/02.jpg|img/rooms/elani-triple/03.jpg|img/rooms/elani-triple/04.jpg|img/rooms/elani-triple/05.jpg|img/rooms/elani-triple/06.jpg|img/rooms/elani-triple/07.jpg"><div class="ph"><img src="img/room-triple-elani.jpg" alt="Номер Triple" loading="lazy" onerror="this.remove()"></div><div class="rcard__row"><span class="rcard__name">Номер Triple<small>750 000 сум за ночь</small></span><span class="rcard__go"><i data-lucide="images"></i></span></div></a></div>
 </div></section>
 <section class="sec sec--l"><div class="wrap">
   <div class="shead"><h2>Видео</h2></div>
@@ -107,6 +107,12 @@
   </div>
 </footer>
 <dialog class="modal" id="lead" aria-labelledby="leadTitle">
+<div class="lead__wrap">
+  <div class="lroom" id="leadRoom" hidden>
+    <div class="lroom__gal" id="lrGal" tabindex="0" aria-label="Фото номера"></div>
+    <div class="lroom__nav"><button type="button" id="lrPrev" aria-label="Предыдущее фото"><i data-lucide="chevron-left"></i></button><span id="lrCount"></span><button type="button" id="lrNext" aria-label="Следующее фото"><i data-lucide="chevron-right"></i></button></div>
+    <div class="lroom__info"><h3 id="lrTitle"></h3><p class="lroom__price" id="lrPrice"></p><p class="lroom__tel"><i data-lucide="phone"></i><a id="lrTel" href="#"></a></p></div>
+  </div>
   <form class="lf" id="leadForm" data-mode="booking" data-endpoint="" novalidate>
     <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
     <button class="lead__close" type="button" id="leadClose" aria-label="Закрыть"><i data-lucide="x"></i></button>
@@ -131,6 +137,7 @@
     <p class="lead__note" id="leadNote" aria-live="polite"></p>
     <p class="lead__meta only-booking"><i data-lucide="shield-check"></i>Бесплатная отмена до 18:00 дня заезда</p>
   </form>
+</div>
 </dialog>
 <script>window.AFSUN = {"hotels": [{"id": "afsun", "name": "Afsun Hotel", "short": "Afsun Hotel", "img": "img/afsun-1.jpg", "ll": [39.643748, 66.955597], "gal": [["img/afsun-2.jpg", "Вход"], ["img/afsun-3.jpg", "Ресепшен"], ["img/afsun-4.jpg", "Лестница"], ["img/afsun-5.jpg", "Ресторан"], ["img/afsun-6.jpg", "Завтрак"]], "phone": "+998 95 917 66 11", "yt": "ajcZWwvC9eg", "url": "hotel-afsun.html", "tel": "+998959176611"}, {"id": "silver", "name": "Silver Guest House", "short": "Silver Guest House", "img": "img/silver-1.jpg", "ll": [39.64236, 66.961605], "gal": [["img/silver-2.jpg", "Вход"], ["img/silver-3.jpg", "Ресепшен"], ["img/silver-4.jpg", "Лестница"], ["img/silver-5.jpg", "Номер на 6 гостей"], ["img/silver-6.jpg", "Номер Twin"]], "phone": "+998 95 560 66 11", "yt": "0Idj9xr_lmo", "url": "hotel-silver.html", "tel": "+998955606611"}, {"id": "elani", "name": "Elani Hotel", "short": "Elani Hotel", "img": "img/elani-1.jpg", "ll": [39.655222, 66.925753], "gal": [["img/elani-2.jpg", "Вход"], ["img/elani-3.jpg", "Ресепшен"], ["img/elani-4.jpg", "Лестница"], ["img/elani-5.jpg", "Ресторан"], ["img/elani-6.jpg", "Ресторан"]], "phone": "+998 95 261 66 11", "yt_channel": "https://www.youtube.com/@elanihotel", "url": "hotel-elani.html", "tel": "+998952616611"}, {"id": "art", "name": "Art Hotel", "short": "Art Hotel", "img": "img/art-1.jpg", "ll": [39.665717, 66.936693], "gal": [["img/art-2.jpg", "Фасад"], ["img/art-3.jpg", "Ресепшен"], ["img/art-4.jpg", "Холл"], ["img/art-5.jpg", "Ресторан"], ["img/art-6.jpg", "Ресторан"]], "phone": "+998 95 560 11 66", "yt": "6TB4gYVyXhY", "url": "hotel-art.html", "tel": "+998955601166"}], "rooms": [{"id": "twin", "name": "Номер Twin"}, {"id": "double", "name": "Номер Double"}, {"id": "triple", "name": "Номер Triple"}, {"id": "family", "name": "Семейный номер"}, {"id": "hostel", "name": "Место в хостеле"}], "phone": "+998 95 917 66 11", "phoneTel": "+998959176611"};</script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -138,6 +145,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="assets/site.js?v=20261211"></script>
+<script src="assets/site.js?v=20261211f"></script>
 </body>
 </html>
