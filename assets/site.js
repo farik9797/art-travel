@@ -100,6 +100,7 @@
     if (booking && !f('checkout').value) return bad(f('checkout'), 'Выберите дату выезда.');
     if (!f('name').value.trim()) return bad(f('name'), 'Напишите, как к вам обращаться.');
     if (f('phone').value.replace(/\D/g, '').length < 12) return bad(f('phone'), 'Проверьте номер: нужен формат +998 XX XXX XX XX.');
+    if (booking && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f('email').value.trim())) return bad(f('email'), 'Проверьте почту: нужен адрес вида name@gmail.com.');
     if (!f('consent').checked) return bad(f('consent'), 'Нужно согласие на обработку персональных данных.');
     const hp = hotelOf(f('hotel').value);
     if (!form.dataset.endpoint) {
@@ -111,7 +112,7 @@
     fd.set('mode', form.dataset.mode);
     fd.set('page', location.href);
     if (booking) { fd.set('hotel', label('hotel')); fd.set('room', form.dataset.variant || label('room')); }
-    else ['hotel', 'room', 'checkin', 'checkout', 'guests', 'comment'].forEach((k) => fd.delete(k));
+    else ['hotel', 'room', 'checkin', 'checkout', 'guests', 'email', 'comment'].forEach((k) => fd.delete(k));
     fd.delete('consent');
     const btn = $('#leadSubmit'); btn.disabled = true;
     note.textContent = 'Отправляем…'; note.className = 'lead__note';

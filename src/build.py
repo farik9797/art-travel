@@ -30,6 +30,27 @@ HOTELS = [
     {"id": "art", "name": "Art Samarqand Hotel", "short": "Art Samarqand Hotel", "img": "img/art-1.jpg", "ll": [39.665717, 66.936693],
      "gal": [("img/art-2.jpg", "Фасад"), ("img/art-3.jpg", "Ресепшен"), ("img/art-4.jpg", "Холл"), ("img/art-5.jpg", "Ресторан"), ("img/art-6.jpg", "Ресторан")], "phone": "+998 95 560 11 66", "yt": "6TB4gYVyXhY"},
 ]
+# Мессенджеры, Instagram и почта — список клиента, 16.12.2026. tg: ник или номер; wa: номер WhatsApp.
+SOCIAL = {
+    "afsun": {"tg": "@mehmonxonaafsun", "wa": "+998 95 917 66 11", "ig": "afsunhotel", "mail": "hotelafsun@gmail.com"},
+    "silver": {"tg": "+998 95 560 66 11", "wa": "+998 95 560 66 11", "ig": "silver_hotel", "mail": "silverhousehotel07@gmail.com"},  # у клиента WhatsApp +9989955606611 — лишняя 9, взят номер отеля
+    "elani": {"tg": "@hotelelani", "wa": "+998 95 261 66 11", "ig": "elanihotel", "mail": "hotelelani@gmail.com"},
+    "art": {"tg": "@hotelartsamarqand", "wa": "+998 93 507 69 07", "ig": "artsamarkandhotel", "mail": "artsamarqandhotel@gmail.com"},
+}
+assert set(SOCIAL) == {h["id"] for h in HOTELS}
+
+
+def links(h):
+    """(иконка, подпись, текст, ссылка) для связи с отелем."""
+    s = SOCIAL[h["id"]]
+    digits = lambda v: "".join(c for c in v if c.isdigit())
+    tg = f"https://t.me/{s['tg'][1:]}" if s["tg"].startswith("@") else f"https://t.me/+{digits(s['tg'])}"
+    return [("send", "Telegram", s["tg"], tg),
+            ("message-circle", "WhatsApp", s["wa"], f"https://wa.me/{digits(s['wa'])}"),
+            ("instagram", "Instagram", "@" + s["ig"], f"https://www.instagram.com/{s['ig']}/"),
+            ("mail", "Почта", s["mail"], f"mailto:{s['mail']}")]
+
+
 for h in HOTELS:
     h["url"] = f"hotel-{h['id']}.html"
     h["tel"] = "+" + "".join(c for c in h["phone"] if c.isdigit())
@@ -185,6 +206,7 @@ def popup():
       <div class="fld"><label for="l-name">Имя</label><input id="l-name" name="name" type="text" autocomplete="name" required></div>
       <div class="fld"><label for="l-phone">Телефон</label><input id="l-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998 __ ___ __ __" required></div>
     </div>
+    <div class="fld only-booking"><label for="l-email">Почта</label><input id="l-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" required></div>
     <div class="fld only-booking"><label for="l-msg">Комментарий</label><textarea id="l-msg" name="comment" placeholder="Например: поздний заезд, детская кроватка, трансфер"></textarea></div>
     <label class="check"><input type="checkbox" name="consent" required> <span>Согласен на обработку персональных данных по <a href="privacy.html" target="_blank">политике конфиденциальности</a></span></label>
     <button class="btn btn--fill" type="submit" id="leadSubmit">Отправить заявку</button>
@@ -207,7 +229,7 @@ def layout(fname, title, desc, body, active="", map_=False):
 {CDN}
 {LEAFLET_CSS if map_ else ''}
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="assets/site.css?v=20261211h">
+<link rel="stylesheet" href="assets/site.css?v=20261216b">
 </head>
 <body class="no-js">
 {header(active)}
@@ -219,7 +241,7 @@ def layout(fname, title, desc, body, active="", map_=False):
 <script>window.AFSUN = {json.dumps(data, ensure_ascii=False)};</script>
 {LEAFLET_JS if map_ else ''}
 {LIBS}
-<script src="assets/site.js?v=20261211h"></script>
+<script src="assets/site.js?v=20261216b"></script>
 </body>
 </html>
 """
@@ -372,6 +394,7 @@ def page_hotel(h):
     <table class="spec"><tbody>
       <tr><th>Город</th><td>Самарканд</td></tr>
       <tr><th>Телефон</th><td><a href="tel:{h['tel']}">{h['phone']}</a></td></tr>
+      {''.join(f'<tr><th>{lab}</th><td><a href="{url}"{"" if url.startswith("mailto") else ' target="_blank" rel="noopener"'}>{txt}</a></td></tr>' for _, lab, txt, url in links(h))}
       <tr><th>Номера</th><td>от {sum_(min(w[3] for r in ROOMS if r['id'] != 'hostel' for w in r['where'] if w[0] == h['id']))} за ночь</td></tr>
       <tr><th>Отмена</th><td>Бесплатно до 18:00 дня заезда</td></tr>
     </tbody></table>
@@ -541,7 +564,7 @@ def page_faq():
 
 
 def page_contacts():
-    cards = "".join(f'<div class="contact"><h2>{h["name"]}</h2><p>{ic("map-pin")}<a href="https://maps.google.com/?q={h["ll"][0]},{h["ll"][1]}" target="_blank" rel="noopener">Самарканд, на карте</a></p><p>{ic("phone")}<a href="tel:{h["tel"]}">{h["phone"]}</a></p><div class="actions"><button class="btn" type="button" data-focus="{h["id"]}">На карте</button>{btn_booking("Забронировать", h["id"])}</div></div>' for h in HOTELS)
+    cards = "".join(f'<div class="contact"><h2>{h["name"]}</h2><p>{ic("map-pin")}<a href="https://maps.google.com/?q={h["ll"][0]},{h["ll"][1]}" target="_blank" rel="noopener">Самарканд, на карте</a></p><p>{ic("phone")}<a href="tel:{h["tel"]}">{h["phone"]}</a></p>{"".join(f'<p>{ic(i)}<a href="{url}" aria-label="{lab}: {txt}"{"" if url.startswith("mailto") else ' target="_blank" rel="noopener"'}>{txt}</a></p>' for i, lab, txt, url in links(h))}<div class="actions"><button class="btn" type="button" data-focus="{h["id"]}">На карте</button>{btn_booking("Забронировать", h["id"])}</div></div>' for h in HOTELS)
     body = phero("Контакты", "У каждого отеля свой телефон, номера ниже. Или оставьте свой, и мы перезвоним.",
                  [("Главная", "index.html"), ("Контакты", None)], "img/afsun-1.jpg",
                  f'<a class="btn btn--fill" href="#" data-popup="callback">Заказать звонок {ic("phone-incoming")}</a>' + btn_booking("Забронировать", cls="btn"))
@@ -549,7 +572,7 @@ def page_contacts():
   <div class="grid2">{cards}</div>
   <div class="map map--tall" data-map="{','.join(h['id'] for h in HOTELS)}" role="region" aria-label="Отели Afsun на карте" style="margin-top:22px"></div>
 </div></section>"""
-    layout("contacts.html", "Контакты Afsun Hotels Group в Самарканде", "Телефоны отелей Afsun Hotels Group в Самарканде. Заявка на бронирование и обратный звонок.", body, "contacts", map_=True)
+    layout("contacts.html", "Контакты Afsun Hotels Group в Самарканде", "Телефоны, Telegram, WhatsApp и почта отелей Afsun Hotels Group в Самарканде. Заявка на бронирование и обратный звонок.", body, "contacts", map_=True)
 
 
 def page_doc(fname, title, lead, sections, desc):
