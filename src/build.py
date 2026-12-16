@@ -15,20 +15,21 @@ YEAR = date.today().year
 ROOT = Path(__file__).resolve().parent.parent
 SRC = Path(__file__).resolve().parent
 
-PHONE, PHONE_TEL = "+998 95 917 66 11", "+998959176611"  # общего номера нет: в шапке номер Afsun Hotel (kontakty.rtf, 10.12.2026)
+PHONE, PHONE_TEL = "+998 93 507 69 07", "+998935076907"  # главный номер группы — клиент, 16.12.2026
+EMAIL = "artsamarqandhotel@gmail.com"  # главная почта группы — клиент, 16.12.2026
 # Адрес Cloudflare Worker из ../telegram-worker (заявки в Telegram). Пусто = форма не отправляет.
 LEAD_ENDPOINT = ""
 
 # Отели и категории номеров — по фото и подписям клиента (Telegram, 03.12.2026); координаты — точки клиента из Telegram, 11.12.2026.
 HOTELS = [
     {"id": "afsun", "name": "Afsun Hotel", "short": "Afsun Hotel", "img": "img/afsun-1.jpg", "ll": [39.643748, 66.955597],
-     "gal": [("img/afsun-2.jpg", "Вход"), ("img/afsun-3.jpg", "Ресепшен"), ("img/afsun-4.jpg", "Лестница"), ("img/afsun-5.jpg", "Ресторан"), ("img/afsun-6.jpg", "Завтрак")], "phone": "+998 95 917 66 11", "yt": "ajcZWwvC9eg"},
+     "gal": [("img/afsun-2.jpg", "Вход"), ("img/afsun-3.jpg", "Ресепшен"), ("img/afsun-4.jpg", "Лестница"), ("img/afsun-5.jpg", "Ресторан"), ("img/afsun-6.jpg", "Завтрак")], "phone": "+998 95 917 66 11", "yt": ['Fj_wd-uljO0', '5J0_mcybjDg', 'hzRoqkXn_H0', 'vmKveuNSajU'], "yt_channel": "https://www.youtube.com/@AfsunHotel"},
     {"id": "silver", "name": "Silver Guest House", "short": "Silver Guest House", "img": "img/silver-1.jpg", "ll": [39.642360, 66.961605],
-     "gal": [("img/silver-2.jpg", "Вход"), ("img/silver-3.jpg", "Ресепшен"), ("img/silver-4.jpg", "Лестница"), ("img/silver-5.jpg", "Номер на 6 гостей"), ("img/silver-6.jpg", "Номер Twin")], "phone": "+998 95 560 66 11", "yt": "0Idj9xr_lmo"},
+     "gal": [("img/silver-2.jpg", "Вход"), ("img/silver-3.jpg", "Ресепшен"), ("img/silver-4.jpg", "Лестница"), ("img/silver-5.jpg", "Номер на 6 гостей"), ("img/silver-6.jpg", "Номер Twin")], "phone": "+998 95 560 66 11", "yt": ['54GL2bCv-_E', 'XFsQlKpg5-0', 'o6n4j-sRyrw', 'BtQoPFNq-50'], "yt_channel": "https://www.youtube.com/@SilverhouseSamarkand"},
     {"id": "elani", "name": "Elani Hotel", "short": "Elani Hotel", "img": "img/elani-1.jpg", "ll": [39.655222, 66.925753],
-     "gal": [("img/elani-2.jpg", "Вход"), ("img/elani-3.jpg", "Ресепшен"), ("img/elani-4.jpg", "Лестница"), ("img/elani-5.jpg", "Ресторан"), ("img/elani-6.jpg", "Ресторан")], "phone": "+998 95 261 66 11", "yt_channel": "https://www.youtube.com/@elanihotel"},
+     "gal": [("img/elani-2.jpg", "Вход"), ("img/elani-3.jpg", "Ресепшен"), ("img/elani-4.jpg", "Лестница"), ("img/elani-5.jpg", "Ресторан"), ("img/elani-6.jpg", "Ресторан")], "phone": "+998 95 261 66 11", "yt": ['qPmEzN2JzyE', '67VIGXFeq4g', 'yc1Nhyec4cA', 'JF2RcHkgPhU'], "yt_channel": "https://www.youtube.com/@elanihotel"},
     {"id": "art", "name": "Art Samarqand Hotel", "short": "Art Samarqand Hotel", "img": "img/art-1.jpg", "ll": [39.665717, 66.936693],
-     "gal": [("img/art-2.jpg", "Фасад"), ("img/art-3.jpg", "Ресепшен"), ("img/art-4.jpg", "Холл"), ("img/art-5.jpg", "Ресторан"), ("img/art-6.jpg", "Ресторан")], "phone": "+998 95 560 11 66", "yt": "6TB4gYVyXhY"},
+     "gal": [("img/art-2.jpg", "Фасад"), ("img/art-3.jpg", "Ресепшен"), ("img/art-4.jpg", "Холл"), ("img/art-5.jpg", "Ресторан"), ("img/art-6.jpg", "Ресторан")], "phone": "+998 95 560 11 66", "yt": ['VsOyowu3L4o', '82R-D2E05g0', 'nfNX2bAyHcw', 'QDKz-cHocVA'], "yt_channel": "https://www.youtube.com/@ARTSAMARQANDHOTEL"},
 ]
 # Мессенджеры, Instagram и почта — список клиента, 16.12.2026. tg: ник или номер; wa: номер WhatsApp.
 SOCIAL = {
@@ -171,6 +172,7 @@ def footer():
         <a href="#" data-popup="callback" aria-label="Обратный звонок">{ic('phone-incoming')}</a>
       </div>
       <a class="phone" href="tel:{PHONE_TEL}">{ic('phone')}<span>{PHONE}</span></a>
+      <a class="foot__mail" href="mailto:{EMAIL}">{ic('mail')}<span>{EMAIL}</span></a>
     </div>
     <div class="foot__bottom">
       <span>© {YEAR} Afsun Hotels Group. Все права защищены.</span>
@@ -229,7 +231,7 @@ def layout(fname, title, desc, body, active="", map_=False):
 {CDN}
 {LEAFLET_CSS if map_ else ''}
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="assets/site.css?v=20261216b">
+<link rel="stylesheet" href="assets/site.css?v=20261216d">
 </head>
 <body class="no-js">
 {header(active)}
@@ -241,7 +243,7 @@ def layout(fname, title, desc, body, active="", map_=False):
 <script>window.AFSUN = {json.dumps(data, ensure_ascii=False)};</script>
 {LEAFLET_JS if map_ else ''}
 {LIBS}
-<script src="assets/site.js?v=20261216b"></script>
+<script src="assets/site.js?v=20261216d"></script>
 </body>
 </html>
 """
@@ -362,15 +364,11 @@ def page_hotel(h):
     others = [x for x in HOTELS if x["id"] != h["id"]]
     gal = "".join(f"<figure>{ph(src, h['name'] + ': ' + alt)}</figure>" for src, alt in h["gal"])
     my_rooms = [r for r in ROOMS if any(w[0] == h["id"] for w in r["where"])]
-    if h.get("yt"):
-        video = f'''<section class="sec sec--l"><div class="wrap">
-  <div class="shead"><h2>Видео</h2></div>
-  <iframe class="yt" src="https://www.youtube-nocookie.com/embed/{h['yt']}" title="{h['name']}: видео" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-</div></section>'''
-    else:
-        video = f'''<section class="sec sec--l"><div class="wrap">
-  <div class="shead"><h2>Видео</h2></div>
-  <a class="btn" href="{h['yt_channel']}" target="_blank" rel="noopener">Видео {h['name']} на YouTube {ic('arrow-up-right')}</a>
+    # Шортсы — 4 свежих с канала отеля, 16.12.2026
+    shorts = "".join(f'<iframe class="yt" src="https://www.youtube-nocookie.com/embed/{v}" title="{h['name']}: видео {i}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>' for i, v in enumerate(h["yt"], 1))
+    video = f'''<section class="sec sec--l"><div class="wrap">
+  <div class="shead"><h2>Видео</h2><a class="btn" href="{h['yt_channel']}" target="_blank" rel="noopener">Все видео на YouTube {ic('arrow-up-right')}</a></div>
+  <div class="yts">{shorts}</div>
 </div></section>'''
     body = phero(h["name"], "Отель Afsun Hotels Group в Самарканде.",
                  [("Главная", "index.html"), ("Отели", "hotels.html"), (h["name"], None)], h["img"],
@@ -596,7 +594,7 @@ def page_docs():
     page_doc("privacy.html", "Политика конфиденциальности", "Как мы обращаемся с данными, которые вы оставляете в форме заявки.", [
         ("Какие данные собираем", "<p>Имя, телефон, даты поездки и комментарий из формы заявки.</p>"),
         ("Зачем", "<p>Чтобы подтвердить бронь и связаться с вами по поводу проживания.</p>"),
-        ("Как отозвать согласие", f"<p>Позвоните по телефону <a href=\"tel:{PHONE_TEL}\">{PHONE}</a> .</p>"),
+        ("Как отозвать согласие", f"<p>Позвоните по телефону <a href=\"tel:{PHONE_TEL}\">{PHONE}</a> или напишите на <a href=\"mailto:{EMAIL}\">{EMAIL}</a>.</p>"),
     ], "Политика конфиденциальности сайта Afsun Hotels Group.")
 
 
