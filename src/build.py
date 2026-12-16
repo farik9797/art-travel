@@ -231,7 +231,7 @@ def layout(fname, title, desc, body, active="", map_=False):
 {CDN}
 {LEAFLET_CSS if map_ else ''}
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="assets/site.css?v=20261216d">
+<link rel="stylesheet" href="assets/site.css?v=20261216e">
 </head>
 <body class="no-js">
 {header(active)}
@@ -243,7 +243,7 @@ def layout(fname, title, desc, body, active="", map_=False):
 <script>window.AFSUN = {json.dumps(data, ensure_ascii=False)};</script>
 {LEAFLET_JS if map_ else ''}
 {LIBS}
-<script src="assets/site.js?v=20261216d"></script>
+<script src="assets/site.js?v=20261216e"></script>
 </body>
 </html>
 """

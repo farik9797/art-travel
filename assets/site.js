@@ -82,12 +82,14 @@
     openLead(t.dataset.popup, { hotel, room: rm, variant, price, photos });
   });
 
-  // phone mask: +998 XX XXX XX XX
+  // маска: +998 XX XXX XX XX для Узбекистана, другие коды стран — цифрами без разбивки (до 15 по E.164)
+  const isUz = (d) => d.startsWith('998');
   f('phone').addEventListener('input', (e) => {
-    let d = e.target.value.replace(/\D/g, ''); if (!d.startsWith('998')) d = '998' + d.replace(/^998/, '');
-    d = d.slice(0, 12);
-    const p = [d.slice(0, 3), d.slice(3, 5), d.slice(5, 8), d.slice(8, 10), d.slice(10, 12)].filter(Boolean);
-    e.target.value = '+' + p.join(' ');
+    const d = e.target.value.replace(/\D/g, '');
+    if (!d) { e.target.value = ''; return; }
+    if (!isUz(d)) { e.target.value = '+' + d.slice(0, 15); return; }
+    const u = d.slice(0, 12);
+    e.target.value = '+' + [u.slice(0, 3), u.slice(3, 5), u.slice(5, 8), u.slice(8, 10), u.slice(10, 12)].filter(Boolean).join(' ');
   });
   f('phone').addEventListener('focus', (e) => { if (!e.target.value) e.target.value = '+998 '; });
 
@@ -99,7 +101,8 @@
     if (booking && !f('checkin').value) return bad(f('checkin'), 'Выберите дату заезда.');
     if (booking && !f('checkout').value) return bad(f('checkout'), 'Выберите дату выезда.');
     if (!f('name').value.trim()) return bad(f('name'), 'Напишите, как к вам обращаться.');
-    if (f('phone').value.replace(/\D/g, '').length < 12) return bad(f('phone'), 'Проверьте номер: нужен формат +998 XX XXX XX XX.');
+    const pd = f('phone').value.replace(/\D/g, '');
+    if (isUz(pd) ? pd.length !== 12 : pd.length < 8) return bad(f('phone'), 'Проверьте номер: +998 XX XXX XX XX или номер с кодом вашей страны.');
     if (booking && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f('email').value.trim())) return bad(f('email'), 'Проверьте почту: нужен адрес вида name@gmail.com.');
     if (!f('consent').checked) return bad(f('consent'), 'Нужно согласие на обработку персональных данных.');
     const hp = hotelOf(f('hotel').value);
